@@ -1,0 +1,1352 @@
+[
+  {
+    "id": "oop",
+    "title": "Object-oriented programming",
+    "summary": "Model state and behavior with classes, interfaces and composition.",
+    "phase": 1,
+    "estMinutes": 150,
+    "videoUrl": "https://www.youtube.com/watch?v=BSVKUk58K6U",
+    "videoTitle": "OOP 1 | Introduction & Concepts - Classes, Objects, Constructors, Keywords",
+    "channel": "Kunal Kushwaha",
+    "verified": true,
+    "backup": {
+      "videoUrl": "https://www.youtube.com/watch?v=W145DXs8fFg",
+      "videoTitle": "OOP 4 | Access Control, In-built Packages, Object Class",
+      "channel": "Kunal Kushwaha",
+      "verified": true
+    },
+    "notes": [
+      {
+        "level": "Beginner",
+        "title": "Objects own state",
+        "body": "A class describes a type. Each new instance has its own fields. A constructor establishes valid starting values. Try tracing a pair of counters independently.",
+        "code": "class Counter {\n  private int value;\n  void increment() { value++; }\n  int read() { return value; }\n}",
+        "task": "Create two counters and change just one."
+      },
+      {
+        "level": "Intermediate",
+        "title": "Program to an interface",
+        "body": "An interface specifies a contract. A variable typed as the interface can hold any implementation. Java picks the override from the runtime object when you call an instance method.",
+        "code": "interface Cost { int total(); }\nclass Free implements Cost {\n  public int total() { return 0; }\n}\nCost plan = new Free();",
+        "task": "Add a second implementation and call both through Cost."
+      },
+      {
+        "level": "Advanced",
+        "title": "Protect invariants",
+        "body": "An invariant is a fact that must remain true after each operation. A queue can own a deque and expose only safe operations. This is composition. Inheritance would also expose methods that break the queue contract.",
+        "code": "class Inbox {\n  private final Deque<String> q = new ArrayDeque<>();\n  void send(String s) { q.addLast(s); }\n  String next() { return q.removeFirst(); }\n}",
+        "task": "Explain why a caller cannot insert at the front."
+      }
+    ],
+    "practiceHint": "Design the public API first. Decide which fields must stay private and which operations may change them.",
+    "problems": [
+      {
+        "id": 1603,
+        "title": "Design Parking System",
+        "url": "https://leetcode.com/problems/design-parking-system",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 1656,
+        "title": "Design an Ordered Stream",
+        "url": "https://leetcode.com/problems/design-an-ordered-stream",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 622,
+        "title": "Design Circular Queue",
+        "url": "https://leetcode.com/problems/design-circular-queue",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 1396,
+        "title": "Design Underground System",
+        "url": "https://leetcode.com/problems/design-underground-system",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 460,
+        "title": "LFU Cache",
+        "url": "https://leetcode.com/problems/lfu-cache",
+        "difficulty": "Hard",
+        "verified": true
+      }
+    ],
+    "quiz": [
+      {
+        "question": "Which keyword creates a Counter instance?",
+        "choices": [
+          "new",
+          "this",
+          "static",
+          "extends"
+        ],
+        "answer": 0,
+        "explanation": "new allocates an instance and runs its constructor."
+      },
+      {
+        "question": "Which modifier hides a field from unrelated classes?",
+        "choices": [
+          "public",
+          "static",
+          "final",
+          "private"
+        ],
+        "answer": 3,
+        "explanation": "private limits direct access. final restricts reassignment."
+      },
+      {
+        "question": "What chooses an overridden instance method?",
+        "choices": [
+          "Variable name",
+          "Package name",
+          "Return value",
+          "Runtime object type"
+        ],
+        "answer": 3,
+        "explanation": "Dynamic dispatch uses the receiver at runtime."
+      },
+      {
+        "question": "Which example uses composition?",
+        "choices": [
+          "A dog extends Animal",
+          "A class overrides equals",
+          "A queue owns a deque",
+          "A field is static"
+        ],
+        "answer": 2,
+        "explanation": "Composition delegates work to a contained object."
+      },
+      {
+        "question": "What is shared by all instances of one loaded class?",
+        "choices": [
+          "Each object's this",
+          "A local variable",
+          "A static field",
+          "An instance field"
+        ],
+        "answer": 2,
+        "explanation": "A static field belongs to the class."
+      }
+    ]
+  },
+  {
+    "id": "collections",
+    "title": "Collections framework",
+    "summary": "Choose the right list, set, map or queue for each operation.",
+    "phase": 1,
+    "estMinutes": 120,
+    "videoUrl": "https://www.youtube.com/watch?v=VphowcSkBX4",
+    "videoTitle": "Java Collections Framework | Java Placement Course",
+    "channel": "Apna College",
+    "verified": true,
+    "backup": {
+      "videoUrl": "https://www.youtube.com/watch?v=-klVeM0x8K8",
+      "videoTitle": "Java Collections Framework in One Shot | DSA in Java Full Course for Beginners | Lecture 59",
+      "channel": "College Wallah",
+      "verified": true
+    },
+    "notes": [
+      {
+        "level": "Beginner",
+        "title": "Order and duplicates",
+        "body": "Lists preserve positions and allow duplicates. A set stores distinct elements. A map associates one value with each key. Put the same word into each container twice and compare the sizes.",
+        "code": "List<String> words = List.of(\"a\", \"a\", \"b\");\nSet<String> unique = new HashSet<>(words);\nSystem.out.println(unique.size()); // 2",
+        "task": "Predict both sizes before running the example."
+      },
+      {
+        "level": "Intermediate",
+        "title": "Use both ends",
+        "body": "ArrayDeque works as a queue or stack. For FIFO, add at the tail and remove from the head. For LIFO, add and remove at the same end. pollFirst returns null on an empty deque.",
+        "code": "Deque<Integer> q = new ArrayDeque<>();\nq.addLast(3); q.addLast(5);\nint first = q.removeFirst(); // 3",
+        "task": "Change the example to remove 5 first."
+      },
+      {
+        "level": "Advanced",
+        "title": "Match cost to workload",
+        "body": "HashMap provides average constant-time lookup with well-distributed hashes. TreeMap keeps keys sorted and offers logarithmic lookup. Use floorKey when you need the largest key at or below a threshold.",
+        "code": "TreeMap<Integer, String> ranks = new TreeMap<>();\nranks.put(10, \"bronze\");\nranks.put(30, \"silver\");\nInteger k = ranks.floorKey(24); // 10",
+        "task": "Trace floorKey on a value below every key."
+      }
+    ],
+    "practiceHint": "List the operations your solution needs. Write the expected cost of each before you choose a container.",
+    "problems": [
+      {
+        "id": 225,
+        "title": "Implement Stack using Queues",
+        "url": "https://leetcode.com/problems/implement-stack-using-queues",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 232,
+        "title": "Implement Queue using Stacks",
+        "url": "https://leetcode.com/problems/implement-queue-using-stacks",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 49,
+        "title": "Group Anagrams",
+        "url": "https://leetcode.com/problems/group-anagrams",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 347,
+        "title": "Top K Frequent Elements",
+        "url": "https://leetcode.com/problems/top-k-frequent-elements",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 239,
+        "title": "Sliding Window Maximum",
+        "url": "https://leetcode.com/problems/sliding-window-maximum",
+        "difficulty": "Hard",
+        "verified": true
+      }
+    ],
+    "quiz": [
+      {
+        "question": "Which collection rejects duplicate elements?",
+        "choices": [
+          "List",
+          "ArrayList",
+          "Deque",
+          "Set"
+        ],
+        "answer": 3,
+        "explanation": "A set admits one representative per equality class."
+      },
+      {
+        "question": "Which method reads without removing from a deque?",
+        "choices": [
+          "removeFirst",
+          "pollFirst",
+          "peekFirst",
+          "pop"
+        ],
+        "answer": 2,
+        "explanation": "peekFirst leaves the deque intact."
+      },
+      {
+        "question": "Which map maintains sorted keys?",
+        "choices": [
+          "HashMap",
+          "IdentityHashMap",
+          "TreeMap",
+          "LinkedHashMap"
+        ],
+        "answer": 2,
+        "explanation": "TreeMap uses a natural ordering or comparator."
+      },
+      {
+        "question": "What is the cost of ArrayList.get(i) for a valid index?",
+        "choices": [
+          "O(n)",
+          "O(1)",
+          "O(log n)",
+          "O(n²)"
+        ],
+        "answer": 1,
+        "explanation": "An array backs the list, so indexing is direct."
+      },
+      {
+        "question": "What does put on an existing HashMap key do?",
+        "choices": [
+          "Adds a duplicate key",
+          "Replaces its value",
+          "Always throws",
+          "Clears the map"
+        ],
+        "answer": 1,
+        "explanation": "One key maps to a single current value."
+      }
+    ]
+  },
+  {
+    "id": "generics",
+    "title": "Java generics",
+    "summary": "Write reusable, type-safe containers and algorithms.",
+    "phase": 1,
+    "estMinutes": 75,
+    "videoUrl": "https://www.youtube.com/watch?v=H9vc4gTtGGA",
+    "videoTitle": "Learn Java generics in 13 minutes! 📦",
+    "channel": "Bro Code",
+    "verified": true,
+    "backup": {
+      "videoUrl": "https://www.youtube.com/watch?v=jUcAyZ5OUm0",
+      "videoTitle": "Java generics ❓",
+      "channel": "Bro Code",
+      "verified": true
+    },
+    "notes": [
+      {
+        "level": "Beginner",
+        "title": "Type parameters",
+        "body": "A type variable gives a name to a type supplied by the caller. The compiler checks inputs and outputs together. Generic parameters use reference types, so use Integer for int values.",
+        "code": "class Box<T> {\n  final T item;\n  Box(T item) { this.item = item; }\n}\nBox<Integer> b = new Box<>(7);",
+        "task": "Instantiate a second box for strings."
+      },
+      {
+        "level": "Intermediate",
+        "title": "Bound the operation",
+        "body": "An upper bound lets code use members of the bound. A list of integers cannot be assigned to List<Number> because that would allow a Double to enter it. A wildcard supports safe reading.",
+        "code": "double sum(List<? extends Number> xs) {\n  double s = 0;\n  for (Number x : xs) s += x.doubleValue();\n  return s;\n}",
+        "task": "Call sum with both integers and doubles."
+      },
+      {
+        "level": "Advanced",
+        "title": "Producer extends, consumer super",
+        "body": "Read values from a producer using extends. A consumer declared with super T can accept values of type T. The wildcard does not tell you the exact type stored in a consumer, so read it as Object.",
+        "code": "<T> void copy(List<? extends T> src,\n              List<? super T> dst) {\n  for (T value : src) dst.add(value);\n}",
+        "task": "Copy integers into a list of numbers."
+      }
+    ],
+    "practiceHint": "Solve each task normally, then extract a reusable typed helper or describe which type would replace Integer.",
+    "problems": [
+      {
+        "id": 705,
+        "title": "Design HashSet",
+        "url": "https://leetcode.com/problems/design-hashset",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 706,
+        "title": "Design HashMap",
+        "url": "https://leetcode.com/problems/design-hashmap",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 284,
+        "title": "Peeking Iterator",
+        "url": "https://leetcode.com/problems/peeking-iterator",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 341,
+        "title": "Flatten Nested List Iterator",
+        "url": "https://leetcode.com/problems/flatten-nested-list-iterator",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 295,
+        "title": "Find Median from Data Stream",
+        "url": "https://leetcode.com/problems/find-median-from-data-stream",
+        "difficulty": "Hard",
+        "verified": true
+      }
+    ],
+    "quiz": [
+      {
+        "question": "Which type argument is legal?",
+        "choices": [
+          "int",
+          "double",
+          "Integer",
+          "boolean"
+        ],
+        "answer": 2,
+        "explanation": "Generic type arguments must be reference types."
+      },
+      {
+        "question": "What does T normally represent in Box<T>?",
+        "choices": [
+          "A field value",
+          "A type parameter",
+          "A package",
+          "A method"
+        ],
+        "answer": 1,
+        "explanation": "T names a caller-supplied type."
+      },
+      {
+        "question": "Can List<Integer> be assigned directly to List<Number>?",
+        "choices": [
+          "Always",
+          "No",
+          "Only when empty",
+          "Only when sorted"
+        ],
+        "answer": 1,
+        "explanation": "Generic lists are invariant."
+      },
+      {
+        "question": "Which parameter accepts List<Number> and permits adding an Integer?",
+        "choices": [
+          "List<? super Integer>",
+          "List<? extends Integer>",
+          "List<?>",
+          "List<String>"
+        ],
+        "answer": 0,
+        "explanation": "A lower bound permits writing an Integer."
+      },
+      {
+        "question": "What does type erasure mean here?",
+        "choices": [
+          "Many type arguments disappear at runtime",
+          "All objects are deleted",
+          "The compiler ignores generics",
+          "Type parameters must be primitive"
+        ],
+        "answer": 0,
+        "explanation": "Most generic type checks happen during compilation."
+      }
+    ]
+  },
+  {
+    "id": "exceptions",
+    "title": "Exception handling",
+    "summary": "Handle invalid input and preserve useful failure information.",
+    "phase": 1,
+    "estMinutes": 75,
+    "videoUrl": "https://www.youtube.com/watch?v=u1PROb-aRUI",
+    "videoTitle": "Learn EXCEPTION HANDLING in 8 minutes! ⚠️",
+    "channel": "Bro Code",
+    "verified": true,
+    "backup": {
+      "videoUrl": "https://www.youtube.com/watch?v=adTDlH0lhaA",
+      "videoTitle": "Java exception handling ⚠️",
+      "channel": "Bro Code",
+      "verified": true
+    },
+    "notes": [
+      {
+        "level": "Beginner",
+        "title": "Follow the failure path",
+        "body": "Throwing an exception transfers control to a matching catch block. Keep the try block narrow so the handler can identify the failing operation. Converting invalid text to an integer raises NumberFormatException.",
+        "code": "try {\n  int n = Integer.parseInt(\"x\");\n} catch (NumberFormatException ex) {\n  System.out.println(\"Enter digits\");\n}",
+        "task": "Try valid digits and invalid text."
+      },
+      {
+        "level": "Intermediate",
+        "title": "Checked contracts",
+        "body": "A checked exception must be caught or declared by the calling code. RuntimeException subclasses are unchecked. Use a specific exception to communicate what the caller can fix.",
+        "code": "int positive(int x) {\n  if (x <= 0) throw new IllegalArgumentException(\"x must be positive\");\n  return x;\n}",
+        "task": "Explain the difference between throw and throws."
+      },
+      {
+        "level": "Advanced",
+        "title": "Resource lifetime",
+        "body": "Try-with-resources closes AutoCloseable objects in reverse declaration order. If the body and closing both fail, the body exception stays primary. When translating a failure, pass the original as its cause.",
+        "code": "try (var in = Files.newBufferedReader(path)) {\n  return in.readLine();\n} catch (IOException e) {\n  throw new UncheckedIOException(\"Read failed\", e);\n}",
+        "task": "Find the cause and explain when the reader closes."
+      }
+    ],
+    "practiceHint": "Identify the invalid inputs and stack underflow cases first. Follow each problem's specified error behavior.",
+    "problems": [
+      {
+        "id": 20,
+        "title": "Valid Parentheses",
+        "url": "https://leetcode.com/problems/valid-parentheses",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 682,
+        "title": "Baseball Game",
+        "url": "https://leetcode.com/problems/baseball-game",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 150,
+        "title": "Evaluate Reverse Polish Notation",
+        "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 394,
+        "title": "Decode String",
+        "url": "https://leetcode.com/problems/decode-string",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 224,
+        "title": "Basic Calculator",
+        "url": "https://leetcode.com/problems/basic-calculator",
+        "difficulty": "Hard",
+        "verified": true
+      }
+    ],
+    "quiz": [
+      {
+        "question": "What does parseInt(\"abc\") throw?",
+        "choices": [
+          "IOException",
+          "NumberFormatException",
+          "NullPointerException",
+          "Error"
+        ],
+        "answer": 1,
+        "explanation": "The input cannot be parsed as an integer."
+      },
+      {
+        "question": "Which keyword raises an exception now?",
+        "choices": [
+          "throw",
+          "throws",
+          "catch",
+          "finally"
+        ],
+        "answer": 0,
+        "explanation": "throw takes an exception object."
+      },
+      {
+        "question": "Which is a checked exception?",
+        "choices": [
+          "IOException",
+          "ArithmeticException",
+          "NullPointerException",
+          "IllegalArgumentException"
+        ],
+        "answer": 0,
+        "explanation": "IOException generally needs a catch or throws declaration."
+      },
+      {
+        "question": "Where should a more specific catch appear?",
+        "choices": [
+          "After its superclass catch",
+          "Inside finally only",
+          "Before try",
+          "Before its superclass catch"
+        ],
+        "answer": 3,
+        "explanation": "The first matching handler wins."
+      },
+      {
+        "question": "Which interface supports try-with-resources?",
+        "choices": [
+          "Iterable",
+          "Runnable",
+          "Serializable",
+          "AutoCloseable"
+        ],
+        "answer": 3,
+        "explanation": "The compiler arranges calls to close."
+      }
+    ]
+  },
+  {
+    "id": "streams",
+    "title": "Streams & lambdas",
+    "summary": "Transform data with functional interfaces and stream pipelines.",
+    "phase": 1,
+    "estMinutes": 90,
+    "videoUrl": "https://www.youtube.com/watch?v=t1-YZ6bF-g0",
+    "videoTitle": "Java 8 STREAMS Tutorial",
+    "channel": "Programming and Math Tutorials",
+    "verified": true,
+    "backup": {
+      "videoUrl": "https://www.youtube.com/watch?v=tj5sLSFjVj4",
+      "videoTitle": "Lambda Expressions in Java - Full Simple Tutorial",
+      "channel": "Coding with John",
+      "verified": true
+    },
+    "notes": [
+      {
+        "level": "Beginner",
+        "title": "Pass behavior",
+        "body": "A lambda supplies the behavior of a functional interface. Predicate<T> returns a boolean. Function<T,R> transforms a value into another result. Parameter types can often be inferred.",
+        "code": "Predicate<Integer> even = x -> x % 2 == 0;\nboolean ok = even.test(8); // true",
+        "task": "Write a predicate for nonempty strings."
+      },
+      {
+        "level": "Intermediate",
+        "title": "Build a pipeline",
+        "body": "Intermediate operations like filter and map are lazy. A terminal operation such as sum starts traversal. A stream cannot be reused after a terminal operation.",
+        "code": "int total = List.of(1, 2, 3, 4).stream()\n    .filter(x -> x % 2 == 0)\n    .mapToInt(x -> x * x)\n    .sum(); // 20",
+        "task": "Trace the values after each stage."
+      },
+      {
+        "level": "Advanced",
+        "title": "Reduce safely",
+        "body": "A reduction combines partial results. Its identity must leave a value unchanged and its operation should be associative for parallel execution. Mutating a shared list inside a parallel stream risks losing updates.",
+        "code": "int product = Stream.of(2, 3, 4)\n    .reduce(1, (a, b) -> a * b);",
+        "task": "Predict the product for an empty stream."
+      }
+    ],
+    "practiceHint": "Try a stream-based preprocessing step, then compare it with a loop. Avoid rebuilding a stream inside a sliding window.",
+    "problems": [
+      {
+        "id": 1295,
+        "title": "Find Numbers with Even Number of Digits",
+        "url": "https://leetcode.com/problems/find-numbers-with-even-number-of-digits",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 1431,
+        "title": "Kids With the Greatest Number of Candies",
+        "url": "https://leetcode.com/problems/kids-with-the-greatest-number-of-candies",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 451,
+        "title": "Sort Characters By Frequency",
+        "url": "https://leetcode.com/problems/sort-characters-by-frequency",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 692,
+        "title": "Top K Frequent Words",
+        "url": "https://leetcode.com/problems/top-k-frequent-words",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 30,
+        "title": "Substring with Concatenation of All Words",
+        "url": "https://leetcode.com/problems/substring-with-concatenation-of-all-words",
+        "difficulty": "Hard",
+        "verified": true
+      }
+    ],
+    "quiz": [
+      {
+        "question": "What does a Predicate return?",
+        "choices": [
+          "boolean",
+          "String",
+          "Stream",
+          "void"
+        ],
+        "answer": 0,
+        "explanation": "Its test method returns true or false."
+      },
+      {
+        "question": "Which operation starts traversal?",
+        "choices": [
+          "filter",
+          "map",
+          "peek",
+          "count"
+        ],
+        "answer": 3,
+        "explanation": "count is terminal."
+      },
+      {
+        "question": "Which operation transforms each element?",
+        "choices": [
+          "filter",
+          "limit",
+          "skip",
+          "map"
+        ],
+        "answer": 3,
+        "explanation": "map applies a function to each element."
+      },
+      {
+        "question": "What identity should integer multiplication use?",
+        "choices": [
+          "0",
+          "-1",
+          "1",
+          "10"
+        ],
+        "answer": 2,
+        "explanation": "Multiplication by 1 preserves a value."
+      },
+      {
+        "question": "Which is safe for a parallel sum?",
+        "choices": [
+          "Append to a shared ArrayList",
+          "Subtract partial results",
+          "reduce with integer addition",
+          "Increment a shared int"
+        ],
+        "answer": 2,
+        "explanation": "Integer addition is associative and reduce combines partial results."
+      }
+    ]
+  },
+  {
+    "id": "complexity",
+    "title": "Big-O basics",
+    "summary": "Compare growth rates and reason about time and auxiliary space.",
+    "phase": 1,
+    "estMinutes": 120,
+    "videoUrl": "https://www.youtube.com/watch?v=mV3wrLBbuuE",
+    "videoTitle": "Time and Space Complexity COMPLETE Tutorial - What is Big O?",
+    "channel": "Kunal Kushwaha",
+    "verified": true,
+    "backup": {
+      "videoUrl": "https://www.youtube.com/watch?v=jOMxKsUd6e0",
+      "videoTitle": "Time and Space Complexity explained in literally 5 minutes | Big O | Concepts made simple ep -1",
+      "channel": "GeeksforGeeks",
+      "verified": true
+    },
+    "notes": [
+      {
+        "level": "Beginner",
+        "title": "Count work as input grows",
+        "body": "Let n be the number of elements. A loop that visits each once takes linear time. Constants disappear from the growth rate, so two separate full passes still take O(n).",
+        "code": "int total = 0;\nfor (int x : nums) total += x;",
+        "task": "Double the array size and predict the number of additions."
+      },
+      {
+        "level": "Intermediate",
+        "title": "Recognize halving",
+        "body": "Dividing a positive input by two repeatedly reaches zero in logarithmically many steps. With integer division, 8 becomes 4, 2, 1 and then 0.",
+        "code": "for (int i = n; i > 0; i /= 2) {\n  System.out.println(i);\n}",
+        "task": "Count iterations for n equal to 32."
+      },
+      {
+        "level": "Advanced",
+        "title": "Separate peak memory from work",
+        "body": "Nested loops with a changing bound can still be quadratic. Counting every unordered pair does n(n-1)/2 iterations but needs only a constant number of counters. Include recursive call frames when estimating peak space.",
+        "code": "long pairs = 0;\nfor (int i = 0; i < n; i++)\n  for (int j = i + 1; j < n; j++) pairs++;",
+        "task": "Derive the count for four items."
+      }
+    ],
+    "practiceHint": "Write a time and space bound first, then test whether your solution fits the largest allowed input.",
+    "problems": [
+      {
+        "id": 217,
+        "title": "Contains Duplicate",
+        "url": "https://leetcode.com/problems/contains-duplicate",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 704,
+        "title": "Binary Search",
+        "url": "https://leetcode.com/problems/binary-search",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 238,
+        "title": "Product of Array Except Self",
+        "url": "https://leetcode.com/problems/product-of-array-except-self",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 33,
+        "title": "Search in Rotated Sorted Array",
+        "url": "https://leetcode.com/problems/search-in-rotated-sorted-array",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 4,
+        "title": "Median of Two Sorted Arrays",
+        "url": "https://leetcode.com/problems/median-of-two-sorted-arrays",
+        "difficulty": "Hard",
+        "verified": true
+      }
+    ],
+    "quiz": [
+      {
+        "question": "Which expression grows like 3n + 7?",
+        "choices": [
+          "1",
+          "n²",
+          "log n",
+          "n"
+        ],
+        "answer": 3,
+        "explanation": "The linear term dominates."
+      },
+      {
+        "question": "Which growth rate describes repeated halving?",
+        "choices": [
+          "Quadratic",
+          "Constant",
+          "Logarithmic",
+          "Exponential"
+        ],
+        "answer": 2,
+        "explanation": "The number of halvings grows with log n."
+      },
+      {
+        "question": "Two separate linear passes take what tight order?",
+        "choices": [
+          "Quadratic",
+          "Cubic",
+          "Linear",
+          "Constant"
+        ],
+        "answer": 2,
+        "explanation": "Their costs add."
+      },
+      {
+        "question": "How many distinct unordered pairs exist for four items?",
+        "choices": [
+          "4",
+          "6",
+          "8",
+          "16"
+        ],
+        "answer": 1,
+        "explanation": "Four choose two equals six."
+      },
+      {
+        "question": "What extra space does a depth-n recursion with constant-size frames typically use?",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(n²)"
+        ],
+        "answer": 1,
+        "explanation": "All active frames contribute to peak memory."
+      }
+    ]
+  },
+  {
+    "id": "arrays",
+    "title": "Arrays & ArrayList",
+    "summary": "Traverse, update and transform indexed data in place.",
+    "phase": 2,
+    "estMinutes": 120,
+    "videoUrl": "https://www.youtube.com/watch?v=n60Dn0UsbEk",
+    "videoTitle": "Introduction to Arrays and ArrayList in Java",
+    "channel": "Kunal Kushwaha",
+    "verified": true,
+    "backup": {
+      "videoUrl": "https://www.youtube.com/watch?v=sTdiMLom00U",
+      "videoTitle": "Recursion - Array Questions (Theory + Code + Tips)",
+      "channel": "Kunal Kushwaha",
+      "verified": true
+    },
+    "notes": [
+      {
+        "level": "Beginner",
+        "title": "Zero-based indexing",
+        "body": "An array stores a fixed number of elements. The first index is zero and the last is length minus one. An ArrayList grows and exposes size() and get(i) instead.",
+        "code": "int[] a = {4, 8, 2};\nint last = a[a.length - 1]; // 2",
+        "task": "Write a traversal that also works on an empty array."
+      },
+      {
+        "level": "Intermediate",
+        "title": "Running totals",
+        "body": "A prefix array with an initial zero makes ranges simple. Store the sum of the first i values at p[i]. Subtract p[l] from p[r] for the half-open range [l,r).",
+        "code": "long[] p = new long[a.length + 1];\nfor (int i = 0; i < a.length; i++)\n  p[i + 1] = p[i] + a[i];",
+        "task": "Find the sum of the final two elements in one subtraction."
+      },
+      {
+        "level": "Advanced",
+        "title": "Keep the best ending here",
+        "body": "For maximum subarray, decide whether extending yesterday's segment beats starting over at the current value. Initialize from the first value so all-negative arrays still return a valid nonempty segment.",
+        "code": "int end = a[0], best = end;\nfor (int i = 1; i < a.length; i++) {\n  end = Math.max(a[i], end + a[i]);\n  best = Math.max(best, end);\n}",
+        "task": "Trace the state on [-4, -1, -3]."
+      }
+    ],
+    "practiceHint": "State what your prefix or running variable represents after processing index i.",
+    "problems": [
+      {
+        "id": 1480,
+        "title": "Running Sum of 1d Array",
+        "url": "https://leetcode.com/problems/running-sum-of-1d-array",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 121,
+        "title": "Best Time to Buy and Sell Stock",
+        "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 53,
+        "title": "Maximum Subarray",
+        "url": "https://leetcode.com/problems/maximum-subarray",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 189,
+        "title": "Rotate Array",
+        "url": "https://leetcode.com/problems/rotate-array",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 41,
+        "title": "First Missing Positive",
+        "url": "https://leetcode.com/problems/first-missing-positive",
+        "difficulty": "Hard",
+        "verified": true
+      }
+    ],
+    "quiz": [
+      {
+        "question": "Last legal index of a five-element array?",
+        "choices": [
+          "5",
+          "6",
+          "4",
+          "1"
+        ],
+        "answer": 2,
+        "explanation": "The indices start at zero."
+      },
+      {
+        "question": "How do you get an ArrayList length?",
+        "choices": [
+          "length",
+          "size()",
+          "length()",
+          "count()"
+        ],
+        "answer": 1,
+        "explanation": "size() returns the current element count."
+      },
+      {
+        "question": "What does a new int[3] contain?",
+        "choices": [
+          "Three nulls",
+          "Three zeros",
+          "Random integers",
+          "Nothing"
+        ],
+        "answer": 1,
+        "explanation": "Primitive int elements default to zero."
+      },
+      {
+        "question": "Which prefix expression gives [l,r)?",
+        "choices": [
+          "p[r] - p[l]",
+          "p[r] + p[l]",
+          "p[l] - p[r]",
+          "p[r + 1] - p[l]"
+        ],
+        "answer": 0,
+        "explanation": "Subtract the first l elements from the first r."
+      },
+      {
+        "question": "What is the maximum nonempty subarray sum of [-4,-1,-3]?",
+        "choices": [
+          "-1",
+          "0",
+          "-4",
+          "-8"
+        ],
+        "answer": 0,
+        "explanation": "The best segment contains only the middle element."
+      }
+    ]
+  },
+  {
+    "id": "strings",
+    "title": "Strings & StringBuilder",
+    "summary": "Compare text correctly and build efficient string transformations.",
+    "phase": 2,
+    "estMinutes": 105,
+    "videoUrl": "https://www.youtube.com/watch?v=zL1DPZ0Ovlo",
+    "videoTitle": "Strings and StringBuilder in Java",
+    "channel": "Kunal Kushwaha",
+    "verified": true,
+    "backup": {
+      "videoUrl": "https://www.youtube.com/watch?v=YFZai3fPUQI",
+      "videoTitle": "StringBuffer in Java | Data Formatting | Working With Large Data",
+      "channel": "Kunal Kushwaha",
+      "verified": true
+    },
+    "notes": [
+      {
+        "level": "Beginner",
+        "title": "Identity versus content",
+        "body": "String objects are immutable. Use equals for content comparison. The == operator checks reference identity, so two separate objects can hold identical text and still compare false with ==.",
+        "code": "String a = new String(\"forge\");\nString b = new String(\"forge\");\nSystem.out.println(a.equals(b)); // true",
+        "task": "Predict the result of a == b."
+      },
+      {
+        "level": "Intermediate",
+        "title": "Build text incrementally",
+        "body": "StringBuilder appends into a mutable buffer. Repeatedly copying a growing immutable string in a loop can accumulate quadratic work. Convert the buffer to a string once at the end.",
+        "code": "StringBuilder b = new StringBuilder();\nfor (String part : parts) b.append(part);\nString joined = b.toString();",
+        "task": "Build a comma-separated list without a trailing comma."
+      },
+      {
+        "level": "Advanced",
+        "title": "Know your unit of text",
+        "body": "Java String indexes refer to UTF-16 code units. A supplementary code point occupies two units. Use codePoints() when the input may include supplementary characters. Even a code point can be only part of a displayed symbol.",
+        "code": "String s = \"A🚀\";\nint units = s.length(); // 3\nlong points = s.codePoints().count(); // 2",
+        "task": "Explain why charAt alone can split a symbol."
+      }
+    ],
+    "practiceHint": "Decide whether the input is restricted to ASCII or may include Unicode. Choose your counting structure accordingly.",
+    "problems": [
+      {
+        "id": 14,
+        "title": "Longest Common Prefix",
+        "url": "https://leetcode.com/problems/longest-common-prefix",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 242,
+        "title": "Valid Anagram",
+        "url": "https://leetcode.com/problems/valid-anagram",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 3,
+        "title": "Longest Substring Without Repeating Characters",
+        "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 5,
+        "title": "Longest Palindromic Substring",
+        "url": "https://leetcode.com/problems/longest-palindromic-substring",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 76,
+        "title": "Minimum Window Substring",
+        "url": "https://leetcode.com/problems/minimum-window-substring",
+        "difficulty": "Hard",
+        "verified": true
+      }
+    ],
+    "quiz": [
+      {
+        "question": "Which method compares string content exactly?",
+        "choices": [
+          "hashCode",
+          "equals",
+          "length",
+          "intern"
+        ],
+        "answer": 1,
+        "explanation": "equals compares the sequence of code units."
+      },
+      {
+        "question": "What does == compare for two String variables?",
+        "choices": [
+          "Reference identity",
+          "Letter case",
+          "Alphabetical order",
+          "Length"
+        ],
+        "answer": 0,
+        "explanation": "Both variables must refer to the same object for == to be true."
+      },
+      {
+        "question": "Which class offers mutable appends?",
+        "choices": [
+          "StringBuilder",
+          "String",
+          "Character",
+          "Integer"
+        ],
+        "answer": 0,
+        "explanation": "Its backing buffer can grow."
+      },
+      {
+        "question": "What does String.length count?",
+        "choices": [
+          "Bytes",
+          "Displayed symbols",
+          "Words",
+          "UTF-16 code units"
+        ],
+        "answer": 3,
+        "explanation": "Supplementary code points count twice."
+      },
+      {
+        "question": "What is the cost of repeatedly copying prefixes of length 1 to n?",
+        "choices": [
+          "Linear",
+          "Constant",
+          "Logarithmic",
+          "Quadratic"
+        ],
+        "answer": 3,
+        "explanation": "The total is a triangular sum."
+      }
+    ]
+  },
+  {
+    "id": "hashing",
+    "title": "Hashing & maps",
+    "summary": "Use keys to count, locate complements and remember earlier states.",
+    "phase": 2,
+    "estMinutes": 105,
+    "videoUrl": "https://www.youtube.com/watch?v=XLbvmMz8Fr8",
+    "videoTitle": "Introduction to HashMap & HashTable in Java",
+    "channel": "Kunal Kushwaha",
+    "verified": true,
+    "backup": {
+      "videoUrl": "https://www.youtube.com/watch?v=KEs5UyBJ39g",
+      "videoTitle": "Hashing | Maps | Time Complexity | Collisions | Division Rule of Hashing | Strivers A2Z DSA Course",
+      "channel": "take U forward",
+      "verified": true
+    },
+    "notes": [
+      {
+        "level": "Beginner",
+        "title": "Count occurrences",
+        "body": "A hash map connects a key with one value. getOrDefault returns the fallback for a missing key. Each occurrence can update its counter in expected constant time.",
+        "code": "Map<Integer, Integer> freq = new HashMap<>();\nfor (int x : nums)\n  freq.put(x, freq.getOrDefault(x, 0) + 1);",
+        "task": "Build the counts for [3, 3, 2]."
+      },
+      {
+        "level": "Intermediate",
+        "title": "Look up a complement",
+        "body": "To find two distinct indices with a target sum, look up the missing value before inserting the current item. The map then contains only earlier indices, preventing reuse of the same position.",
+        "code": "Map<Integer, Integer> seen = new HashMap<>();\nfor (int i = 0; i < a.length; i++) {\n  Integer j = seen.get(target - a[i]);\n  if (j != null) return new int[]{j, i};\n  seen.put(a[i], i);\n}",
+        "task": "Trace [3, 3] with target 6."
+      },
+      {
+        "level": "Advanced",
+        "title": "Count prefix differences",
+        "body": "When the current prefix is s, every earlier prefix equal to s-k identifies a segment with sum k. Seed the map with one empty prefix so segments starting at zero are counted. Store multiplicity because several prefixes can have the same sum.",
+        "code": "Map<Long, Integer> f = new HashMap<>();\nf.put(0L, 1);\nlong s = 0, count = 0;\nfor (int x : a) {\n  s += x; count += f.getOrDefault(s - k, 0);\n  f.merge(s, 1, Integer::sum);\n}",
+        "task": "Count zero-sum segments in [0, 0]."
+      }
+    ],
+    "practiceHint": "Write down what each key means and whether you need a count, a position or membership.",
+    "problems": [
+      {
+        "id": 1,
+        "title": "Two Sum",
+        "url": "https://leetcode.com/problems/two-sum",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 383,
+        "title": "Ransom Note",
+        "url": "https://leetcode.com/problems/ransom-note",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 128,
+        "title": "Longest Consecutive Sequence",
+        "url": "https://leetcode.com/problems/longest-consecutive-sequence",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 560,
+        "title": "Subarray Sum Equals K",
+        "url": "https://leetcode.com/problems/subarray-sum-equals-k",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 987,
+        "title": "Vertical Order Traversal of a Binary Tree",
+        "url": "https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree",
+        "difficulty": "Hard",
+        "verified": true
+      }
+    ],
+    "quiz": [
+      {
+        "question": "Which structure stores key-value pairs?",
+        "choices": [
+          "HashMap",
+          "HashSet",
+          "ArrayDeque",
+          "StringBuilder"
+        ],
+        "answer": 0,
+        "explanation": "Map associates one value with each key."
+      },
+      {
+        "question": "What must be true for equal Java keys?",
+        "choices": [
+          "Same reference",
+          "Different hash codes",
+          "Same creation time",
+          "Same hash code"
+        ],
+        "answer": 3,
+        "explanation": "The equals and hashCode contracts must agree."
+      },
+      {
+        "question": "Why look up before inserting in Two Sum?",
+        "choices": [
+          "Sort the keys",
+          "Remove all duplicates",
+          "Force collisions",
+          "Avoid using one index twice"
+        ],
+        "answer": 3,
+        "explanation": "Only earlier indices are eligible."
+      },
+      {
+        "question": "What can happen if a key's hash changes after insertion?",
+        "choices": [
+          "The map sorts itself",
+          "The key is cloned",
+          "Lookup can fail",
+          "The map always clears"
+        ],
+        "answer": 2,
+        "explanation": "Lookup may search a different bucket."
+      },
+      {
+        "question": "How many zero-sum nonempty segments are in [0,0]?",
+        "choices": [
+          "0",
+          "1",
+          "3",
+          "2"
+        ],
+        "answer": 2,
+        "explanation": "Each singleton and the whole pair qualify."
+      }
+    ]
+  },
+  {
+    "id": "two-pointers",
+    "title": "Two pointers",
+    "summary": "Move two indices with a rule that safely eliminates candidates.",
+    "phase": 2,
+    "estMinutes": 90,
+    "videoUrl": "https://www.youtube.com/watch?v=wJeXhtU5Wjk",
+    "videoTitle": "NeetCode 150 – Problem 10: Valid Palindrome | Two Pointer Technique",
+    "channel": "NeetCode Easy",
+    "verified": true,
+    "backup": {
+      "videoUrl": "https://www.youtube.com/watch?v=2n8z4lblUYo",
+      "videoTitle": "Valid Palindrome Made Easy | The Two-Pointer Trick",
+      "channel": "StackMint",
+      "verified": true
+    },
+    "notes": [
+      {
+        "level": "Beginner",
+        "title": "Meet in the middle",
+        "body": "Start at the ends of a sequence. For a palindrome, compare mirrored characters. A mismatch disproves symmetry immediately. Stop when the pointers meet or cross.",
+        "code": "int l = 0, r = s.length() - 1;\nwhile (l < r) {\n  if (s.charAt(l++) != s.charAt(r--)) return false;\n}\nreturn true;",
+        "task": "Trace both indices on an odd-length palindrome."
+      },
+      {
+        "level": "Intermediate",
+        "title": "Discard impossible pairs",
+        "body": "In a sorted array, if the sum of the endpoints is too small, pairing the left value with any smaller right value cannot help. Advance left. For a sum too large, decrease right.",
+        "code": "while (l < r) {\n  long sum = (long) a[l] + a[r];\n  if (sum == target) return true;\n  if (sum < target) l++; else r--;\n}",
+        "task": "Explain why the argument fails on unsorted input."
+      },
+      {
+        "level": "Advanced",
+        "title": "Skip repeated work",
+        "body": "For 3Sum, sort first. Fix one value and scan the suffix with two pointers. Skip duplicate fixed values and skip repeated values after each successful pair. The inner scan moves at most n steps per fixed value.",
+        "code": "Arrays.sort(a);\nfor (int i = 0; i < a.length - 2; i++) {\n  if (i > 0 && a[i] == a[i - 1]) continue;\n  // Scan [i + 1, a.length - 1] for -a[i].\n}",
+        "task": "Explain why three zeros produce one unique triplet."
+      }
+    ],
+    "practiceHint": "Before moving an index, explain which candidates the move eliminates and why they cannot be answers.",
+    "problems": [
+      {
+        "id": 125,
+        "title": "Valid Palindrome",
+        "url": "https://leetcode.com/problems/valid-palindrome",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 283,
+        "title": "Move Zeroes",
+        "url": "https://leetcode.com/problems/move-zeroes",
+        "difficulty": "Easy",
+        "verified": true
+      },
+      {
+        "id": 167,
+        "title": "Two Sum II - Input Array Is Sorted",
+        "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 15,
+        "title": "3Sum",
+        "url": "https://leetcode.com/problems/3sum",
+        "difficulty": "Medium",
+        "verified": true
+      },
+      {
+        "id": 42,
+        "title": "Trapping Rain Water",
+        "url": "https://leetcode.com/problems/trapping-rain-water",
+        "difficulty": "Hard",
+        "verified": true
+      }
+    ],
+    "quiz": [
+      {
+        "question": "When should mirrored comparisons stop?",
+        "choices": [
+          "After the first match",
+          "After every pair is stored",
+          "Never",
+          "When left meets or crosses right"
+        ],
+        "answer": 3,
+        "explanation": "All mirrored pairs have been checked."
+      },
+      {
+        "question": "For a sorted pair sum that is too small, which move helps?",
+        "choices": [
+          "Decrease right",
+          "Reset both",
+          "Advance left",
+          "Sort again"
+        ],
+        "answer": 2,
+        "explanation": "Advancing left can increase the sum."
+      },
+      {
+        "question": "Why cast one value to long before adding?",
+        "choices": [
+          "Make the array sorted",
+          "Remove duplicates",
+          "Avoid int overflow",
+          "Guarantee an answer"
+        ],
+        "answer": 2,
+        "explanation": "The addition then takes place using long arithmetic."
+      },
+      {
+        "question": "If each pointer only moves inward, how many moves are needed at most for n positive elements?",
+        "choices": [
+          "n²",
+          "n - 1",
+          "2 to the n",
+          "n factorial"
+        ],
+        "answer": 1,
+        "explanation": "Each move reduces the remaining gap by one."
+      },
+      {
+        "question": "What is the usual time complexity of sorted two-pointer 3Sum?",
+        "choices": [
+          "O(1)",
+          "O(n²)",
+          "O(log n)",
+          "O(n)"
+        ],
+        "answer": 1,
+        "explanation": "There are up to n linear scans."
+      }
+    ]
+  }
+]

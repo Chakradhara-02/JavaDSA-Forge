@@ -1,0 +1,23 @@
+{
+  "name": "JavaDSA Forge",
+  "short_name": "DSA Forge",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#101115",
+  "background_color": "#0e0f12",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "./icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "id": "./",
+  "description": "Learn Java and DSA with a guided roadmap, practice and quizzes."
+}

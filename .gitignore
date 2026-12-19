@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.log
+.env*
+playwright-report/
+test-results/
+*.tmp
+
+vapid.json
+*.sqlite*
+*.pem
+*.key
+*.pfx
