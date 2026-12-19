@@ -112,7 +112,13 @@ Video metadata was checked against [YouTube oEmbed](https://www.youtube.com/oemb
 
 - src/reminders contains the shared recurrence rules, schedule UI, Dexie state and push worker. server contains the Express API, key setup and cron dispatcher.
 
-## Delivery boundary
+## Phase 4 · Analytics and settings
 
-Phase 3 is complete. Analytics and polish follow in Phase 4.
+Open **Analytics** to compare the last 7 days, last 30 days or all recorded focus sessions. Time includes completed and failed sessions, excluding pauses. The calendar uses the session end date in its study time zone. Pick a day to inspect its minutes and pass count. The current streak and calendar are independent of the time filter. Quiz scores are lifetime bests. Weak topics include attempted quizzes below 80%. Select a topic to review it.
+
+Open **Settings** from the sliders icon. The study preferences link to schedule and notification tests, focus rules and video settings. Use **Export data** to save a private, unencrypted JSON backup. Keep it safe because it includes your solutions, commitments, local file identifiers and study history. Media files, device permissions and push subscriptions stay on each device.
+
+Finish any active focus session and close other tabs before restoring. Export current data first. Choose **Import data**, review the backup and confirm **Replace local data**. Restore replaces the local records and timetable. Review your schedule and timezone after transferring. The app accounts for missed slots since the snapshot. Data does not sync automatically across devices.
+
+Run npm test for the analytics and backup tests. After npm run build:pages, run npm run test:pages and npm run test:focus for browser checks covering installation, offline routing, focus sessions, backup round trips and calendar navigation. The sample curriculum still contains ten topics.
 

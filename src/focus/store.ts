@@ -5,7 +5,7 @@ import { initialSchedule, type Schedule } from "../reminders/engine";
 import { read } from "../reminders/store";
 
 export const owner = crypto.randomUUID();
-const db = new Dexie("JavaDSAForgeFocus") as Dexie & {
+export const db = new Dexie("JavaDSAForgeFocus") as Dexie & {
   journal: Table<Journal, number>;
 };
 db.version(1).stores({ journal: "" });

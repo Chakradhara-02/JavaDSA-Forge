@@ -82,13 +82,11 @@ try {
     stream.getTracks().forEach((t) => t.stop());
     return [...new Uint8Array(await (await data).arrayBuffer())];
   });
-  await page
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "lesson.mp4",
-      mimeType: "video/mp4",
-      buffer: Buffer.from(clip),
-    });
+  await page.locator("input[type=file]").setInputFiles({
+    name: "lesson.mp4",
+    mimeType: "video/mp4",
+    buffer: Buffer.from(clip),
+  });
   await page.locator("video").evaluate((v) => v.play());
   await page.getByText("Watched", { exact: true }).first().waitFor();
   await btn("Start focus").click();
@@ -116,6 +114,44 @@ try {
   await page.getByText("Your commitment: No gaming").waitFor();
   await page.reload();
   await page.getByText("Session failed · Three distractions").waitFor();
+  await btn("Dismiss session result").click();
+  const link = (name) => page.getByRole("link", { name, exact: true });
+  await link("Settings").click();
+  const download = page.waitForEvent("download");
+  await btn("Export data").click();
+  const file = await (await download).path();
+  const input = page.locator("input[type=file]");
+  await input.setInputFiles({
+    name: "bad.json",
+    mimeType: "application/json",
+    buffer: Buffer.from("{}"),
+  });
+  await page.getByText(/Invalid or incompatible/).waitFor();
+  await input.setInputFiles(file);
+  await btn("Cancel").click();
+  await link("Roadmap").click();
+  await btn("Save Object-oriented programming").click();
+  await link("Settings").click();
+  await input.setInputFiles(file);
+  await btn("Replace local data").click();
+  await page.getByText(/Backup restored/).waitFor();
+  await page.reload();
+  await link("Roadmap").click();
+  await btn("Save Object-oriented programming").waitFor();
+  await link("Analytics").first().click();
+  await page.getByText(/0 of 1 passed/).waitFor();
+  await btn("Previous month").click();
+  await btn("Next month").click();
+  await page.getByLabel("Focus time range").selectOption("7");
+  for (const width of [320, 390, 680, 890, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 880 });
+    await fits();
+    if (width === 390 || width === 1280)
+      await page.screenshot({
+        path: "test-results/analytics" + width + ".png",
+      });
+  }
+  console.log("Backup validation, restore, analytics and calendar passed");
   assert.deepEqual(errors, []);
   console.log(
     "Weekly unlock, local playback, focus, failure and pledge passed at",

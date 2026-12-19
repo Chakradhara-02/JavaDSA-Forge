@@ -66,7 +66,7 @@ export function proof(s: string) {
   }
   return v.length >= 8 && /[;{}()]/.test(v);
 }
-const db = new Dexie("JavaDSAForge") as Dexie & {
+export const db = new Dexie("JavaDSAForge") as Dexie & {
   progress: Table<Progress, string>;
 };
 db.version(1).stores({ progress: "id" });

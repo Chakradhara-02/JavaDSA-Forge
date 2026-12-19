@@ -339,7 +339,12 @@ export function Roadmap({ saved = false }: { saved?: boolean }) {
         <aside>
           <NextReminder />
           <section className="panel stats">
-            <h3>Your progress</h3>
+            <div className="spread">
+              <h3>Your progress</h3>
+              <Link className="textBtn" to="/analytics">
+                View details <ArrowRight />
+              </Link>
+            </div>
             <div className="statMain">
               <div className="progressDial">
                 <svg viewBox="0 0 96 96" aria-hidden>

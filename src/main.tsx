@@ -15,6 +15,7 @@ import {
   Crosshair,
   Map,
   Settings2,
+  ChartNoAxesColumn,
   HardDrive,
   Flame,
   X,
@@ -31,6 +32,9 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "./style.css";
 import "./focus/focus.css";
+import "./analytics.css";
+import { Analytics } from "./components/Analytics";
+import { Settings } from "./components/Settings";
 import { startLedger, useFocus } from "./focus/store";
 import { Monitor } from "./focus/Session";
 import { FocusPage, Weekly } from "./focus/FocusPage";
@@ -157,7 +161,6 @@ const Router = import.meta.env.MODE === "pages" ? HashRouter : BrowserRouter;
 function App() {
   const ledger = useFocus((s) => s.ready);
   const ledgerError = useFocus((s) => s.error);
-  const gates = useFocus((s) => s.journal.gates);
   useEffect(startLedger, []);
   const { pathname } = useLocation();
   const ready = useStore((s) => s.ready),
@@ -177,15 +180,19 @@ function App() {
     window.scrollTo(0, 0);
     document.title =
       (topics.find((t) => pathname === "/topic/" + t.id)?.title ??
-        (pathname === "/focus"
-          ? "Focus"
-          : pathname.startsWith("/review/")
-            ? "Weekly assessment"
-            : pathname === "/schedule"
-              ? "Schedule"
-              : pathname === "/saved"
-                ? "Saved topics"
-                : "Roadmap")) + " · JavaDSA Forge";
+        (pathname === "/analytics"
+          ? "Analytics"
+          : pathname === "/settings"
+            ? "Settings"
+            : pathname === "/focus"
+              ? "Focus"
+              : pathname.startsWith("/review/")
+                ? "Weekly assessment"
+                : pathname === "/schedule"
+                  ? "Schedule"
+                  : pathname === "/saved"
+                    ? "Saved topics"
+                    : "Roadmap")) + " · JavaDSA Forge";
   }, [pathname]);
   if (!ready || (!ledger && !ledgerError))
     return (
@@ -227,6 +234,10 @@ function App() {
               <Crosshair />
               Focus
             </NavLink>
+            <NavLink to="/analytics">
+              <ChartNoAxesColumn />
+              Analytics
+            </NavLink>
             <NavLink to="/saved">
               <Bookmark />
               Saved
@@ -242,20 +253,14 @@ function App() {
                 ? "Saved locally"
                 : "Offline"}
           </span>
-          <button
+          <Link
             className="icon settings"
-            aria-label="Video settings"
-            title="Video settings"
-            onClick={() =>
-              setSettings(
-                topics.find(
-                  (t) => t.id === pathname.split("/")[2] && !locked(t, gates),
-                )?.id ?? topics[0].id,
-              )
-            }
+            aria-label="Settings"
+            title="Settings"
+            to="/settings"
           >
             <Settings2 />
-          </button>
+          </Link>
         </div>
       </header>
       <main className="shell" id="main" tabIndex={-1}>
@@ -266,7 +271,8 @@ function App() {
         )}
         {!online && (
           <p role="status" className="notice">
-            You’re offline. Videos and external problems require a connection.
+            You’re offline. YouTube videos and external problems require a
+            connection.
           </p>
         )}
         {ledgerError && (
@@ -277,6 +283,11 @@ function App() {
         <Monitor />
         <Reminders>
           <Routes>
+            <Route path="/analytics" element={<Analytics />} />
+            <Route
+              path="/settings"
+              element={<Settings videos={() => setSettings(topics[0].id)} />}
+            />
             <Route path="/focus" element={<FocusPage />} />
             <Route path="/review/:week" element={<Weekly />} />
             <Route path="/study" element={<Study />} />

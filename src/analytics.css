@@ -1,0 +1,271 @@
+.top nav {
+  gap: clamp(12px, 1.55vw, 24px);
+  margin-left: clamp(16px, 3vw, 46px);
+}
+@media (max-width: 1190px) {
+  .top .local {
+    display: none;
+  }
+}
+@media (max-width: 1010px) {
+  .top nav svg.lucide {
+    display: none;
+  }
+  .top nav {
+    gap: 10px;
+    margin-left: 14px;
+  }
+}
+@media (max-width: 880px) {
+  .top {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 8px 0 0;
+    gap: 4px;
+  }
+  .top nav {
+    order: 3;
+    width: 100%;
+    height: 45px;
+    margin: 0;
+    justify-content: space-around;
+    gap: 0;
+  }
+  .top .install {
+    margin-left: auto;
+  }
+  .top nav a {
+    font-size: clamp(11px, 3.2vw, 14px);
+    padding-inline: 1px;
+  }
+}
+.insights h1,
+.preferences h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  margin: 8px 0 18px;
+}
+.insights select {
+  font-size: 13px;
+  padding: 9px;
+  background: var(--panel);
+  margin-bottom: 8px;
+}
+.metrics,
+.insightGrid,
+.insightGrid > div {
+  display: grid;
+  gap: 18px;
+  align-items: start;
+}
+.metrics {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 18px;
+}
+.metrics > div {
+  padding: 18px 22px;
+  background: linear-gradient(115deg, #202126, #16171c);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: #c6c7d1;
+  font-size: 14px;
+}
+.metrics strong {
+  display: block;
+  color: white;
+  font: 700 clamp(18px, 2vw, 28px) var(--mono);
+  margin-top: 8px;
+}
+.metrics svg {
+  color: var(--orange);
+  display: inline;
+  margin-right: 9px;
+  width: 18px;
+}
+.insightGrid {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+}
+.insightGrid .muted,
+.reviewRow small,
+.restore,
+.dayDetail {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 9px;
+}
+.insightGrid h2 {
+  font-size: 19px;
+}
+.heat {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+  margin: 12px 0;
+  font: 500 13px var(--mono);
+}
+.heat span {
+  color: var(--muted);
+  padding-bottom: 6px;
+}
+.heat button,
+.scale i {
+  border-radius: 6px;
+  background: #292b33;
+  height: 36px;
+}
+.heat button:disabled {
+  background: #1b1c22;
+}
+.heat button:hover:enabled,
+.heat button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px #ffac80;
+}
+.insights [data-level="1"] {
+  background: #77341e;
+}
+.insights [data-level="2"] {
+  background: #ad4620;
+}
+.insights [data-level="3"] {
+  background: #ff955b;
+  color: #151619;
+}
+.scale {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: #bfc0cc;
+  gap: 5px;
+}
+.scale i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  margin-left: 4px;
+}
+.dayDetail {
+  color: #e2e3eb;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 16px;
+}
+.timeRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 54px;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.timeRow span:not(:first-child) {
+  text-align: right;
+  font: 500 13px var(--mono);
+}
+.timeRow.labels {
+  border: 0;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.track,
+.track i {
+  display: block;
+  background: #282a32;
+  height: 5px;
+  border-radius: 6px;
+  margin-top: 8px;
+}
+.track i {
+  background: linear-gradient(90deg, #ed6328, #ffab67);
+}
+.goodScore {
+  color: #61dfa9;
+}
+.lowScore,
+.reviewRow b,
+.reviewRow:hover,
+.timeRow:hover {
+  color: var(--orange);
+}
+.reviewRow {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.reviewRow svg {
+  color: var(--orange);
+  flex-shrink: 0;
+}
+.reviewRow span {
+  flex: 1;
+}
+.reviewRow small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+  font-size: 13px;
+}
+.restore {
+  padding: 16px;
+  background: #292125;
+  border: 1px solid #7d4934;
+  border-radius: 12px;
+}
+.restore p {
+  margin: 10px 0;
+}
+@media (max-width: 830px) {
+  .insightGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  .metrics {
+    gap: 6px;
+  }
+  .metrics > div {
+    padding: 12px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+  }
+  .metrics svg {
+    display: block;
+    margin: 0 0 6px;
+  }
+  .metrics strong {
+    font-size: clamp(14px, 4.3vw, 20px);
+  }
+  .insightGrid .pad {
+    padding: 15px;
+  }
+  .insightGrid .spread strong {
+    font-size: 13px;
+  }
+  .timeRow {
+    grid-template-columns: minmax(0, 1fr) 60px 40px;
+    font-size: 13px;
+  }
+  .scale {
+    gap: 3px;
+    font-size: 11px;
+  }
+  .insightGrid .muted {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

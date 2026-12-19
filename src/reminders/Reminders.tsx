@@ -307,6 +307,17 @@ function Active({ prefs }: { prefs: Preferences }) {
     </>
   );
 }
+function countdownTo(next: number | undefined | null, now: number) {
+  const remaining = next ? Math.ceil((next - now) / 1000) : 0;
+  const countdown = [
+    Math.floor(remaining / 3600),
+    Math.floor(remaining / 60) % 60,
+    remaining % 60,
+  ]
+    .map((n) => String(n).padStart(2, "0"))
+    .join(":");
+  return countdown;
+}
 export function NextReminder() {
   const p = useContext(Context),
     now = useTime();
@@ -316,7 +327,7 @@ export function NextReminder() {
     <Link to="/schedule" className="panel nextSlot">
       <CalendarDays />
       <div className="grow">
-        <small>Next reminder</small>
+        <small>Next reminder {next && " · " + countdownTo(next, now)}</small>
         <strong>{next ? human(next, p.schedule.zone) : "Schedule"}</strong>
       </div>
       <ArrowRight />
@@ -356,14 +367,7 @@ function Editor({ p }: { p: Preferences }) {
           ? "Choose a whole number of minutes from 5 to 240."
           : "";
   const next = nextTime(p.schedule, p.responses, now);
-  const remaining = next ? Math.ceil((next - now) / 1000) : 0;
-  const countdown = [
-    Math.floor(remaining / 3600),
-    Math.floor(remaining / 60) % 60,
-    remaining % 60,
-  ]
-    .map((n) => String(n).padStart(2, "0"))
-    .join(":");
+  const countdown = countdownTo(next, now);
   const connected = !!p.subscription && grant === "granted";
   const zone = initialSchedule().zone;
   async function notification(action: "connect" | "off" | "test") {
