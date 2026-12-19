@@ -4,14 +4,26 @@ import { courseSchema, topics, videoId } from "../src/lib/course";
 import { empty, status, useStore, hydrate, proof } from "../src/lib/state";
 import { record, percent } from "../src/lib/watch";
 const topic = topics[0];
-test("sample covers both phases with unique questions and problem IDs", () => {
-  expect(topics).toHaveLength(10);
+test("curriculum covers both phases with unique questions and problem IDs", () => {
+  expect(topics).toHaveLength(24);
   expect(new Set(topics.flatMap((t) => t.problems.map((b) => b.id))).size).toBe(
-    50,
+    120,
   );
   expect(
     new Set(topics.flatMap((t) => t.quiz.map((q) => q.question))).size,
-  ).toBe(50);
+  ).toBe(120);
+  expect(
+    new Set(topics.flatMap((t) => [t.videoUrl, t.backup.videoUrl])).size,
+  ).toBe(48);
+  for (const t of topics) {
+    expect(
+      t.verified && t.backup.verified && t.problems.every((p) => p.verified),
+    ).toBe(true);
+    const order = t.problems.map((p) =>
+      ["Easy", "Medium", "Hard"].indexOf(p.difficulty),
+    );
+    expect(order).toEqual([...order].sort());
+  }
   expect(topics.filter((t) => t.phase === 1)).toHaveLength(6);
   expect(courseSchema.safeParse([...topics, topic]).success).toBe(false);
   expect(courseSchema.safeParse([{ ...topic, notes: [] }]).success).toBe(false);

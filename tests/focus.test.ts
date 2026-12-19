@@ -99,3 +99,26 @@ test("finish requires active time, 90% coverage, notes, 80% quiz and distinct ev
   interrupt(j, at);
   expect(elapsed(r, at + minute)).toBe(r.target);
 });
+
+test("every assessment covers its week and unlocks only the following week", () => {
+  const gates: Record<number, number> = {};
+  for (const w of [1, 2, 3, 4, 5]) {
+    const group = topics.filter((t) => t.week === w);
+    expect(group.length).toBeGreaterThan(0);
+    expect(group.every((t) => !locked(t, gates))).toBe(true);
+    const questions = assessment(w);
+    expect(new Set(questions.map((q) => q.question)).size).toBe(10);
+    expect(new Set(questions.map((q) => q.topic))).toEqual(
+      new Set(group.map((t) => t.title)),
+    );
+    gates[w] = 60;
+    expect(
+      topics.filter((t) => t.week > w).every((t) => locked(t, gates)),
+    ).toBe(true);
+    gates[w] = gradeWeek(
+      w,
+      questions.map((q) => q.answer),
+    );
+    expect(gates[w]).toBe(100);
+  }
+});

@@ -33,6 +33,7 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
+            { name: "curriculum", test: /curriculum[.]json/ },
             { name: "time", test: /node_modules[\\/]luxon/ },
             { name: "storage", test: /node_modules[\\/]dexie/ },
           ],

@@ -225,7 +225,15 @@ export function FocusPage() {
                 j.gates,
               );
               return (
-                <Link key={w} className="planItem" to={"/review/" + w}>
+                <Link
+                  key={w}
+                  className="planItem"
+                  to={
+                    blocked
+                      ? "/topic/" + topics.find((t) => t.week === w)!.id
+                      : "/review/" + w
+                  }
+                >
                   <span>Week {w}</span>
                   <small>
                     {blocked

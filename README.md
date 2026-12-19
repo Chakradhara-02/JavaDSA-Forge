@@ -19,7 +19,7 @@ Open **Focus** to set the practice target and an optional commitment. Chill defa
 2. Tap **Start focus**. The timer uses fullscreen where supported and a dedicated layout elsewhere. Leaving the tab or lesson pauses the clock and logs a distraction. Resume manually. Three distractions or ending early fails the session and displays your commitment.
 3. **Finish** becomes available when the timer expires and you have watched 90% of the selected video, checked all three notes, scored 80% on the topic quiz and saved distinct solution links or snippets for the required number of problems. Earlier lesson work counts. Only finished sessions earn streak credit.
 4. Pass a session every calendar day to maintain a streak. Each scheduled slot needs a distinct topic that day. Missed slots add one topic each to the following day. Extra completed topics pay down outstanding debt. Accounting starts on first use of this version, with the schedule time zone. No enabled schedule means no new debt.
-5. The sample course has two curriculum weeks. Score at least 7/10 on Week 1 to unlock Week 2. Retakes preserve the best score. Use **Focus** to review your log and optionally share a weekly summary by email or WhatsApp. Sharing requires your action and omits code and commitment text.
+5. The course has five curriculum weeks. Score at least 7/10 on each weekly assessment to unlock the next group. Retakes preserve the best score. Use **Focus** to review your log and optionally share a weekly summary by email or WhatsApp. Sharing requires your action and omits code and commitment text.
 
 Browsers cannot block other apps or force you to study. Visibility events can miss abrupt shutdowns. The app saves periodic checkpoints and pauses stale sessions. Data is local and user-editable. Run npm test for rule checks and npm run test:focus after npm run build:pages for the mobile Chrome integration test.
 
@@ -103,7 +103,7 @@ Video settings are available from the top bar. Switch sources, paste a replaceme
 
 ## Data and architecture
 
-- data/curriculum.json contains six Java Core+ topics and four DSA examples. Each entry has primary video metadata at the top level, a backup object, layered notes, five practice problems and five quiz questions. Answer indexes are zero-based. Keep topic IDs stable. Add topics by updating this file and running the tests.
+- data/curriculum.json contains six Java Core+ topics and 18 DSA topics. Each entry has primary video metadata at the top level, a backup object, layered notes, five practice problems and five quiz questions. Answer indexes are zero-based. Keep topic IDs stable. Add topics by updating this file and running the tests.
 - src/lib/course.ts validates data with Zod. src/lib/state.ts contains the Zustand store, Dexie database and topic checklist. src/lib/watch.ts holds playback interval logic.
 - src/components contains the React roadmap, topic views, artwork and player. Styling uses Tailwind and custom CSS with locally bundled fonts.
 - src/sw.js and scripts/offline.mjs implement the offline production build.
@@ -111,6 +111,18 @@ Video settings are available from the top bar. Switch sources, paste a replaceme
 Video metadata was checked against [YouTube oEmbed](https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=BSVKUk58K6U&format=json). Problem URLs, names and difficulties were matched to the [Doocs problem index](https://github.com/doocs/leetcode/tree/main/solution). A verified flag records a metadata or catalog match. Embedding rights, regional availability and future reachability can change. The notes, tasks and quiz questions are original study material. Practice links for Java Core+ apply the concepts through algorithm exercises.
 
 - src/reminders contains the shared recurrence rules, schedule UI, Dexie state and push worker. server contains the Express API, key setup and cron dispatcher.
+
+## Full course
+
+| Week | Topics |
+| --- | --- |
+| 1 | Object-oriented programming, collections, generics, exceptions, streams and lambdas, Big-O |
+| 2 | Arrays, strings, hashing, two pointers |
+| 3 | Sliding window, recursion, backtracking, linked lists, stacks and queues |
+| 4 | Binary search, sorting, binary trees, binary search trees, heaps |
+| 5 | Graphs with BFS and DFS, dynamic programming, greedy algorithms, tries |
+
+The first ten topic IDs and first two weekly question banks are unchanged. All 48 primary and backup video links returned YouTube oEmbed metadata. All 120 distinct practice problems were matched to the Doocs catalog. A video label confirms metadata availability at review time. The browser tests stub the player API and do not certify playback or regional access.
 
 ## Phase 4 · Analytics and settings
 
@@ -120,5 +132,5 @@ Open **Settings** from the sliders icon. The study preferences link to schedule 
 
 Finish any active focus session and close other tabs before restoring. Export current data first. Choose **Import data**, review the backup and confirm **Replace local data**. Restore replaces the local records and timetable. Review your schedule and timezone after transferring. The app accounts for missed slots since the snapshot. Data does not sync automatically across devices.
 
-Run npm test for the analytics and backup tests. After npm run build:pages, run npm run test:pages and npm run test:focus for browser checks covering installation, offline routing, focus sessions, backup round trips and calendar navigation. The sample curriculum still contains ten topics.
+Run npm test for the analytics and backup tests. After npm run build:pages, run npm run test:pages and npm run test:focus for browser checks covering installation, offline routing, focus sessions, backup round trips and calendar navigation. Run npm run test:course to check all five assessments and every new lesson in a fresh browser profile.
 

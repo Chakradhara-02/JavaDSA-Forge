@@ -1,7 +1,7 @@
 import { NextReminder } from "../reminders/Reminders";
 import { Routine } from "../focus/Session";
 import { useFocus } from "../focus/store";
-import { locked } from "../focus/logic";
+import { locked, weeks } from "../focus/logic";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -30,6 +30,20 @@ import {
   GraduationCap,
   Circle,
   SlidersHorizontal,
+  ScanLine,
+  Repeat2,
+  GitBranch,
+  Link2,
+  ListOrdered,
+  Binary,
+  ArrowUpDown,
+  Network,
+  TreePine,
+  Pyramid,
+  Share2,
+  Table2,
+  Zap,
+  TreeDeciduous,
 } from "lucide-react";
 import { duration, number, phases, topics, type Topic } from "../lib/course";
 import { empty, status, useStore, checklist } from "../lib/state";
@@ -45,6 +59,20 @@ const icons = [
   TextCursorInput,
   Hash,
   ArrowLeftRight,
+  ScanLine,
+  Repeat2,
+  GitBranch,
+  Link2,
+  ListOrdered,
+  Binary,
+  ArrowUpDown,
+  Network,
+  TreePine,
+  Pyramid,
+  Share2,
+  Table2,
+  Zap,
+  TreeDeciduous,
 ];
 export function Save({ topic: t }: { topic: Topic }) {
   const saved = !!useStore((s) => s.records[t.id]?.saved);
@@ -152,7 +180,8 @@ export function Roadmap({ saved = false }: { saved?: boolean }) {
                 next
                   ? "/topic/" + next.id
                   : topics.some((t) => state(t) === "Locked")
-                    ? "/review/1"
+                    ? "/review/" +
+                      (topics.find((t) => state(t) === "Locked")!.week - 1)
                     : "/topic/" + topics[0].id
               }
             >
@@ -237,13 +266,13 @@ export function Roadmap({ saved = false }: { saved?: boolean }) {
               )}
             </div>
           )}
-          {phases.map((name, i) => {
-            const group = visible.filter((t) => t.phase === i + 1);
+          {weeks.map((week, i) => {
+            const group = visible.filter((t) => t.week === week);
             if (!group.length) return null;
             const hidden = collapsed.includes(i);
-            const all = topics.filter((t) => t.phase === i + 1);
+            const all = topics.filter((t) => t.week === week);
             return (
-              <section key={name} className="phase panel">
+              <section key={week} className="phase panel">
                 <button
                   aria-expanded={!hidden}
                   className="phaseHead"
@@ -255,8 +284,16 @@ export function Roadmap({ saved = false }: { saved?: boolean }) {
                     )
                   }
                 >
-                  <span className="phaseTag">PHASE {number(i + 1)}</span>
-                  <strong>{name}</strong>
+                  <span className="phaseTag">PHASE {number(all[0].phase)}</span>
+                  <strong>
+                    {[
+                      phases[0],
+                      "Arrays, strings & hashing",
+                      "Windows, recursion & lists",
+                      "Search, sorting & trees",
+                      "Graphs, DP, greedy & tries",
+                    ][i] ?? phases[all[0].phase - 1]}
+                  </strong>
                   <span className="grow" />
                   <small>
                     {all.filter((t) => state(t) === "Done").length}/{all.length}
@@ -264,7 +301,14 @@ export function Roadmap({ saved = false }: { saved?: boolean }) {
                   <ChevronDown className={hidden ? "-rotate-90" : ""} />
                 </button>
                 {!hidden && (
-                  <Link className="gateLine" to={"/review/" + all[0].week}>
+                  <Link
+                    className="gateLine"
+                    to={
+                      locked(all[0], j.gates)
+                        ? "/topic/" + all[0].id
+                        : "/review/" + week
+                    }
+                  >
                     <span>
                       Week {all[0].week} ·{" "}
                       {locked(all[0], j.gates)
@@ -299,7 +343,7 @@ export function Roadmap({ saved = false }: { saved?: boolean }) {
                           aria-label={t.title}
                         >
                           <span className="index">{number(j + 1)}</span>
-                          <span className={"tile color" + j}>
+                          <span className={"tile color" + (j % 10)}>
                             <Icon />
                           </span>
                           <div className="grow">
