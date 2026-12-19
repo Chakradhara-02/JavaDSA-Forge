@@ -31,7 +31,21 @@ function ready() {
     });
   return api;
 }
-export function Player({ id, topic }: { id: string; topic: string }) {
+export function Player({
+  id,
+  topic,
+  paused,
+}: {
+  id: string;
+  topic: string;
+  paused: boolean;
+}) {
+  const instance = useRef<YT.Player | undefined>(undefined);
+  const hold = useRef(paused);
+  useEffect(() => {
+    hold.current = paused;
+    if (paused) instance.current?.pauseVideo?.();
+  }, [paused]);
   const host = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -47,6 +61,7 @@ export function Player({ id, topic }: { id: string; topic: string }) {
         !active ||
         !player?.getPlayerState ||
         document.hidden ||
+        hold.current ||
         player.getPlayerState() !== 1
       ) {
         reset();
@@ -70,7 +85,7 @@ export function Player({ id, topic }: { id: string; topic: string }) {
         if (!host.current || !active) return;
         const div = document.createElement("div");
         host.current.replaceChildren(div);
-        player = new YT.Player(div, {
+        instance.current = player = new YT.Player(div, {
           videoId: id,
           width: "100%",
           height: "100%",
@@ -94,6 +109,7 @@ export function Player({ id, topic }: { id: string; topic: string }) {
       active = false;
       clearInterval(timer);
       document.removeEventListener("visibilitychange", reset);
+      instance.current = undefined;
       player?.destroy();
     };
   }, [id, topic, attempt]);

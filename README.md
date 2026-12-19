@@ -11,6 +11,18 @@ The GitHub Pages edition includes the roadmap, saved progress, in-app alarms and
 
 To update the static edition, run `npm ci`, `npm run build:pages` and `npm run test:pages`, then commit the refreshed docs directory alongside the source. Pages serves main /docs.
 
+## Phase 3 · Strict focus
+
+Open **Focus** to set the practice target and an optional commitment. Chill defaults to one solution, Strict to two and Hardcore to three. Choose any target from one to five. The initial mode is Strict. Set minutes under **Schedule**. Changes apply to future sessions.
+
+1. Open a lesson. Prepare external exercises before starting. For ad-free playback of a video you have on your device, tap **Choose video** before entering focus. The browser plays the file locally. Only its name, size, modification time and coverage are stored locally. Reselect it after leaving the video view. [YouTube controls ads in its embedded player](https://support.google.com/youtube/answer/132596?hl=en-386).
+2. Tap **Start focus**. The timer uses fullscreen where supported and a dedicated layout elsewhere. Leaving the tab or lesson pauses the clock and logs a distraction. Resume manually. Three distractions or ending early fails the session and displays your commitment.
+3. **Finish** becomes available when the timer expires and you have watched 90% of the selected video, checked all three notes, scored 80% on the topic quiz and saved distinct solution links or snippets for the required number of problems. Earlier lesson work counts. Only finished sessions earn streak credit.
+4. Pass a session every calendar day to maintain a streak. Each scheduled slot needs a distinct topic that day. Missed slots add one topic each to the following day. Extra completed topics pay down outstanding debt. Accounting starts on first use of this version, with the schedule time zone. No enabled schedule means no new debt.
+5. The sample course has two curriculum weeks. Score at least 7/10 on Week 1 to unlock Week 2. Retakes preserve the best score. Use **Focus** to review your log and optionally share a weekly summary by email or WhatsApp. Sharing requires your action and omits code and commitment text.
+
+Browsers cannot block other apps or force you to study. Visibility events can miss abrupt shutdowns. The app saves periodic checkpoints and pauses stale sessions. Data is local and user-editable. Run npm test for rule checks and npm run test:focus after npm run build:pages for the mobile Chrome integration test.
+
 ## Phase 2 · Scheduled reminders
 
 ### Run the complete app
@@ -31,7 +43,7 @@ For development, run `npm run server` and `npm run dev` in separate terminals. V
 ### Configure reminders
 
 1. On first visit, choose Enable notifications or Not now. The app requests browser permission only after the explicit click. You can revisit this in Schedule. If blocked, change site notification permission in your browser.
-2. Turn on Weekly plan, choose one or more days and set up to 12 distinct daily slots. Adjust the planned session length from 5 to 240 minutes. Save the schedule. The initial 06:00 and 20:00 examples are off until you opt in. The session length is a target. Focus timers belong to Phase 3.
+2. Turn on Weekly plan, choose one or more days and set up to 12 distinct daily slots. Adjust the planned session length from 5 to 240 minutes. Save the schedule. The initial 06:00 and 20:00 examples are off until you opt in. The session length controls the focus timer.
 3. Select Test notification. With a synced subscription this requests a real test push. Otherwise it previews an in-app alert and chime. Test closed-tab delivery by scheduling a slot a few minutes ahead, saving, closing the tab and leaving the server running.
 4. Start studying opens the current topic and stops that slot's reminders. This does not award completion. Snoozing is limited to two five-minute waits per slot, even after reload. The remaining escalation times stay anchored to the original slot. A snooze that overlaps a scheduled alert replaces it. Close or ignore a notification to leave escalation active. Action buttons vary by platform. Opening the notification body takes you to the schedule.
 5. Pause and save your weekly plan to suspend reminders, or turn off Web Push to retain in-app alerts only. Disconnect push before clearing site data. The schedule follows the time zone you saved. A zone change offers a switch. Nonexistent spring-forward times are skipped and repeated local times fire once.
@@ -81,9 +93,9 @@ Set CHANNEL to msedge to try Microsoft Edge. The reminder browser tests use an i
 
 ## Working through topics
 
-Search, filter, bookmark or open any topic. Read the three note levels, try the Java examples and tick each reviewed level. Examples are snippets and may require a surrounding class, method, inputs and Java standard library imports. Practice links open externally. Paste a solution URL or code to record a solve. Evidence is self-reported and never executed. Retake the five-question quiz as needed. The best score persists.
+Search, filter, bookmark or open unlocked topics. Read the three note levels, try the Java examples and tick each reviewed level. Examples are snippets and may require a surrounding class, method, inputs and Java standard library imports. Practice links open externally. Paste a solution URL or code to record a solve. Evidence is self-reported and never executed. Retake the five-question quiz as needed. The best score persists.
 
-The sample roadmap shows Done with 90% coverage of the selected video, all three note levels checked, one saved solution and a quiz score of at least 80%. One solution is the provisional sample target. There are no timed sessions or enforced weekly locks in this phase. The schema supports an explicit locked flag to preview an inaccessible topic.
+The roadmap shows Done when all lesson checks pass under the selected rules. Session results are tracked separately.
 
 Playback uses the YouTube IFrame API. While playing in a visible tab, the app measures changes in media time against elapsed time and playback speed. It stores the union of accepted intervals, discarding jumps, long sampling gaps and duplicate coverage. Switching sources preserves separate coverage. Watching on youtube.com cannot update this app. This is a client-side estimate, not tamper-proof proof of attention.
 
@@ -102,4 +114,5 @@ Video metadata was checked against [YouTube oEmbed](https://www.youtube.com/oemb
 
 ## Delivery boundary
 
-Phase 2 ends here. Strict focus, streaks, debt, contracts and weekly gates belong to Phase 3. Analytics and polish follow in Phase 4.
+Phase 3 is complete. Analytics and polish follow in Phase 4.
+

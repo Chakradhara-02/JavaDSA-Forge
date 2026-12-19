@@ -12,6 +12,7 @@ import {
 import {
   Bookmark,
   CalendarDays,
+  Crosshair,
   Map,
   Settings2,
   HardDrive,
@@ -29,6 +30,11 @@ const Lesson = lazy(() =>
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "./style.css";
+import "./focus/focus.css";
+import { startLedger, useFocus } from "./focus/store";
+import { Monitor } from "./focus/Session";
+import { FocusPage, Weekly } from "./focus/FocusPage";
+import { locked } from "./focus/logic";
 import { Reminders, SchedulePage, Study } from "./reminders/Reminders";
 
 function Preferences({
@@ -38,6 +44,7 @@ function Preferences({
   initial: string;
   close: () => void;
 }) {
+  const gates = useFocus((s) => s.journal.gates);
   const dialog = useRef<HTMLDialogElement>(null);
   const [id, setId] = useState(initial);
   const topic = topics.find((t) => t.id === id) ?? topics[0];
@@ -70,7 +77,7 @@ function Preferences({
           }}
         >
           {topics.map((t) => (
-            <option key={t.id} value={t.id}>
+            <option key={t.id} value={t.id} disabled={locked(t, gates)}>
               {t.title}
             </option>
           ))}
@@ -87,7 +94,7 @@ function Preferences({
               className="source"
               aria-pressed={p.source === s}
               onClick={() => {
-                patch(topic.id, { source: s });
+                patch(topic.id, { source: s, local: undefined });
                 close();
               }}
             >
@@ -115,6 +122,7 @@ function Preferences({
           }
           patch(topic.id, {
             source: "custom",
+            local: undefined,
             custom: {
               videoTitle: "Custom lesson",
               channel: "Your link",
@@ -147,6 +155,10 @@ function Preferences({
 import { Install } from "./components/Install";
 const Router = import.meta.env.MODE === "pages" ? HashRouter : BrowserRouter;
 function App() {
+  const ledger = useFocus((s) => s.ready);
+  const ledgerError = useFocus((s) => s.error);
+  const gates = useFocus((s) => s.journal.gates);
+  useEffect(startLedger, []);
   const { pathname } = useLocation();
   const ready = useStore((s) => s.ready),
     error = useStore((s) => s.error);
@@ -165,13 +177,17 @@ function App() {
     window.scrollTo(0, 0);
     document.title =
       (topics.find((t) => pathname === "/topic/" + t.id)?.title ??
-        (pathname === "/schedule"
-          ? "Schedule"
-          : pathname === "/saved"
-            ? "Saved topics"
-            : "Roadmap")) + " · JavaDSA Forge";
+        (pathname === "/focus"
+          ? "Focus"
+          : pathname.startsWith("/review/")
+            ? "Weekly assessment"
+            : pathname === "/schedule"
+              ? "Schedule"
+              : pathname === "/saved"
+                ? "Saved topics"
+                : "Roadmap")) + " · JavaDSA Forge";
   }, [pathname]);
-  if (!ready)
+  if (!ready || (!ledger && !ledgerError))
     return (
       <div role="status" className="p-10">
         Loading your roadmap…
@@ -207,6 +223,10 @@ function App() {
               <CalendarDays />
               Schedule
             </NavLink>
+            <NavLink to="/focus">
+              <Crosshair />
+              Focus
+            </NavLink>
             <NavLink to="/saved">
               <Bookmark />
               Saved
@@ -226,7 +246,13 @@ function App() {
             className="icon settings"
             aria-label="Video settings"
             title="Video settings"
-            onClick={() => setSettings(pathname.split("/")[2] || topics[0].id)}
+            onClick={() =>
+              setSettings(
+                topics.find(
+                  (t) => t.id === pathname.split("/")[2] && !locked(t, gates),
+                )?.id ?? topics[0].id,
+              )
+            }
           >
             <Settings2 />
           </button>
@@ -243,8 +269,16 @@ function App() {
             You’re offline. Videos and external problems require a connection.
           </p>
         )}
+        {ledgerError && (
+          <p role="alert">
+            Focus history could not be saved. Check browser storage.
+          </p>
+        )}
+        <Monitor />
         <Reminders>
           <Routes>
+            <Route path="/focus" element={<FocusPage />} />
+            <Route path="/review/:week" element={<Weekly />} />
             <Route path="/study" element={<Study />} />
             <Route path="/schedule" element={<SchedulePage />} />
             <Route path="/" element={<Roadmap key="roadmap" />} />

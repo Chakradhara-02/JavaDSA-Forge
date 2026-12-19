@@ -5,6 +5,7 @@ import { percent, type Coverage } from "./watch";
 export type Progress = {
   id: string;
   opened?: number;
+  local?: string;
   saved?: boolean;
   read: number[];
   solutions: Record<number, string>;
@@ -28,17 +29,24 @@ export const selected = (t: Topic, p: Progress): Video =>
     : p.source === "custom" && p.custom
       ? p.custom
       : t;
-export function checklist(t: Topic, p: Progress) {
+export function watchKey(t: Topic, p: Progress) {
+  return p.local ?? videoId(selected(t, p).videoUrl)!;
+}
+export function checklist(t: Topic, p: Progress, required = 1) {
   return [
-    percent(p.watch[videoId(selected(t, p).videoUrl)!]) >= 90,
+    percent(p.watch[watchKey(t, p)]) >= 90,
     p.read.length === 3,
-    Object.keys(p.solutions).length > 0,
+    new Set(
+      t.problems
+        .map((b) => p.solutions[b.id]?.trim())
+        .filter((v) => v && proof(v)),
+    ).size >= required,
     (p.score ?? 0) >= 80,
   ];
 }
-export function status(t: Topic, p: Progress) {
+export function status(t: Topic, p: Progress, required = 1) {
   if (t.locked) return "Locked";
-  if (checklist(t, p).every(Boolean)) return "Done";
+  if (checklist(t, p, required).every(Boolean)) return "Done";
   return p.opened ||
     p.read.length ||
     p.score !== undefined ||

@@ -13,7 +13,8 @@
     "vapid": "node --env-file-if-exists=.env server/keys.mjs",
     "test:reminders": "node scripts/reminders.mjs && node scripts/push-check.mjs",
     "build:pages": "tsc --noEmit && vite build --mode pages --base /JavaDSA-Forge/ --outDir docs && node scripts/offline.mjs --pages",
-    "test:pages": "node scripts/pages.mjs"
+    "test:pages": "node scripts/pages.mjs",
+    "test:focus": "node scripts/focus.mjs"
   },
   "type": "module",
   "dependencies": {

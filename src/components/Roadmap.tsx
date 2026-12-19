@@ -1,4 +1,7 @@
 import { NextReminder } from "../reminders/Reminders";
+import { Routine } from "../focus/Session";
+import { useFocus } from "../focus/store";
+import { locked } from "../focus/logic";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -60,7 +63,9 @@ export function Save({ topic: t }: { topic: Topic }) {
 }
 export function Summary({ t }: { t: Topic }) {
   const p = useStore((s) => s.records[t.id]) ?? empty(t.id);
-  const items = checklist(t, p);
+  const j = useFocus((s) => s.journal);
+  const n = j.active?.topic === t.id ? j.active.required : j.rules.required;
+  const items = checklist(t, p, n);
   return (
     <div className="checks">
       {[Clapperboard, BookOpen, CodeXml, GraduationCap].map((Icon, i) => (
@@ -74,7 +79,7 @@ export function Summary({ t }: { t: Topic }) {
               [
                 "Watch 90% of the video",
                 "Review all three note levels",
-                "Solve a practice problem",
+                "Solve " + n + " practice problem" + (n === 1 ? "" : "s"),
                 "Score 80% on the quiz",
               ][i]
             }
@@ -91,7 +96,9 @@ export function Roadmap({ saved = false }: { saved?: boolean }) {
     [filter, setFilter] = useState("All topics"),
     [collapsed, collapse] = useState<number[]>([]);
   const entry = (t: Topic) => records[t.id] ?? empty(t.id);
-  const state = (t: Topic) => status(t, entry(t));
+  const j = useFocus((s) => s.journal);
+  const state = (t: Topic) =>
+    locked(t, j.gates) ? "Locked" : status(t, entry(t), j.rules.required);
   const done = topics.filter((t) => state(t) === "Done").length;
   const solved = topics.reduce(
     (sum, t) => sum + Object.keys(entry(t).solutions).length,
@@ -139,9 +146,20 @@ export function Roadmap({ saved = false }: { saved?: boolean }) {
                 {duration(topics.reduce((a, t) => a + t.estMinutes, 0))}
               </span>
             </div>
-            <Link className="primary" to={"/topic/" + (next ?? topics[0]).id}>
+            <Link
+              className="primary"
+              to={
+                next
+                  ? "/topic/" + next.id
+                  : topics.some((t) => state(t) === "Locked")
+                    ? "/review/1"
+                    : "/topic/" + topics[0].id
+              }
+            >
               {!next
-                ? "Review lessons"
+                ? topics.some((t) => state(t) === "Locked")
+                  ? "Unlock next week"
+                  : "Review lessons"
                 : state(next) === "In progress"
                   ? "Continue learning"
                   : "Start learning"}{" "}
@@ -155,6 +173,7 @@ export function Roadmap({ saved = false }: { saved?: boolean }) {
           <p>Bookmarks stored on this device.</p>
         </div>
       )}
+      {!saved && <Routine />}
       <div className="layout">
         <div className="min-w-0">
           <div className="toolbar flex items-center gap-3">
@@ -244,13 +263,36 @@ export function Roadmap({ saved = false }: { saved?: boolean }) {
                   </small>
                   <ChevronDown className={hidden ? "-rotate-90" : ""} />
                 </button>
+                {!hidden && (
+                  <Link className="gateLine" to={"/review/" + all[0].week}>
+                    <span>
+                      Week {all[0].week} ·{" "}
+                      {locked(all[0], j.gates)
+                        ? "Locked"
+                        : (j.gates[all[0].week] ?? 0) >= 70
+                          ? "Passed"
+                          : "70% to pass"}
+                    </span>
+                    <strong>
+                      {locked(all[0], j.gates)
+                        ? "View requirements"
+                        : "Weekly assessment"}{" "}
+                      <ArrowRight />
+                    </strong>
+                  </Link>
+                )}
                 {!hidden &&
                   group.map((t) => {
                     const j = topics.indexOf(t),
                       Icon = icons[j] ?? Braces,
                       s = state(t);
                     return (
-                      <div key={t.id} className="topicRow">
+                      <div
+                        key={t.id}
+                        className={
+                          "topicRow " + (s === "Locked" ? "weekLocked" : "")
+                        }
+                      >
                         <Link
                           to={"/topic/" + t.id}
                           className="rowLink"

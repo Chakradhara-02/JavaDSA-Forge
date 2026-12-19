@@ -84,9 +84,9 @@ try {
   if (process.env.OFFLINE) {
     await page.evaluate(() => navigator.serviceWorker.ready);
     await page.context().setOffline(true);
-    await page.goto(origin + "/topic/arrays");
+    await page.goto(origin + "/topic/oop");
     await click("Notes");
-    await page.getByText("Zero-based indexing").waitFor();
+    await page.getByText("Objects own state").waitFor();
   }
   assert.deepEqual(errors, []);
   console.log("Mobile smoke test passed");

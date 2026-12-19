@@ -132,7 +132,8 @@
         "answer": 2,
         "explanation": "A static field belongs to the class."
       }
-    ]
+    ],
+    "week": 1
   },
   {
     "id": "collections",
@@ -267,7 +268,8 @@
         "answer": 1,
         "explanation": "One key maps to a single current value."
       }
-    ]
+    ],
+    "week": 1
   },
   {
     "id": "generics",
@@ -402,7 +404,8 @@
         "answer": 0,
         "explanation": "Most generic type checks happen during compilation."
       }
-    ]
+    ],
+    "week": 1
   },
   {
     "id": "exceptions",
@@ -537,7 +540,8 @@
         "answer": 3,
         "explanation": "The compiler arranges calls to close."
       }
-    ]
+    ],
+    "week": 1
   },
   {
     "id": "streams",
@@ -672,7 +676,8 @@
         "answer": 2,
         "explanation": "Integer addition is associative and reduce combines partial results."
       }
-    ]
+    ],
+    "week": 1
   },
   {
     "id": "complexity",
@@ -807,7 +812,8 @@
         "answer": 1,
         "explanation": "All active frames contribute to peak memory."
       }
-    ]
+    ],
+    "week": 1
   },
   {
     "id": "arrays",
@@ -942,7 +948,8 @@
         "answer": 0,
         "explanation": "The best segment contains only the middle element."
       }
-    ]
+    ],
+    "week": 2
   },
   {
     "id": "strings",
@@ -1077,7 +1084,8 @@
         "answer": 3,
         "explanation": "The total is a triangular sum."
       }
-    ]
+    ],
+    "week": 2
   },
   {
     "id": "hashing",
@@ -1212,7 +1220,8 @@
         "answer": 2,
         "explanation": "Each singleton and the whole pair qualify."
       }
-    ]
+    ],
+    "week": 2
   },
   {
     "id": "two-pointers",
@@ -1347,6 +1356,7 @@
         "answer": 1,
         "explanation": "There are up to n linear scans."
       }
-    ]
+    ],
+    "week": 2
   }
 ]

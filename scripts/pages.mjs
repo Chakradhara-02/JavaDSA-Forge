@@ -56,9 +56,11 @@ try {
   await page.getByText(/GitHub Pages version/).waitFor();
   await ctx.setOffline(true);
   await page.goto(url + "#/topic/arrays");
+  await page.getByRole("heading", { name: "Week 2 is locked" }).waitFor();
+  await page.goto(url + "#/topic/oop");
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: "Notes" }).click();
-  await page.getByText("Zero-based indexing").waitFor();
+  await page.getByText("Objects own state").waitFor();
   assert.deepEqual(errors, []);
   console.log(
     "Verified mobile widths, manifest, scoped worker, offline lesson and routing at",

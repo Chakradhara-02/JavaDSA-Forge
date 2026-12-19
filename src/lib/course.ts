@@ -31,6 +31,7 @@ const topic = video
     id: text.regex(/^[a-z0-9-]+$/),
     title: text,
     summary: text,
+    week: z.number().int().positive(),
     phase: z.union([z.literal(1), z.literal(2)]),
     estMinutes: z.number().int().positive(),
     backup: video,

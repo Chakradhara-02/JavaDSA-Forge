@@ -1,0 +1,424 @@
+.routine,
+.routine span,
+.routine strong,
+.gateLine,
+.gateLine strong,
+.launchFocus,
+.launchFocus > div:last-child,
+.launchFocus strong,
+.focusbar,
+.focusbar > div,
+.resultBar,
+.modes,
+.planItem,
+.streak,
+.pauseScreen section > div,
+.device > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.routine,
+.gateLine,
+.focusbar,
+.resultBar,
+.launchFocus,
+.device > div {
+  justify-content: space-between;
+}
+.routine {
+  margin-top: 18px;
+  padding: 15px 22px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: #c5c5ce;
+}
+.routine span:first-child,
+.routine strong,
+.gateLine strong,
+.streak,
+.launchFocus svg:not(.primary svg) {
+  color: var(--orange);
+}
+.routine:hover,
+.planItem:hover {
+  background: #202126;
+}
+.gateLine {
+  padding: 11px 22px;
+  color: #b5b6c0;
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  background: #191a1f;
+}
+.gateLine:hover strong,
+.launchFocus a:hover {
+  color: #ffd4b7;
+}
+.gateLine svg {
+  width: 14px;
+}
+.weekLocked .rowLink h3 {
+  color: var(--muted);
+}
+.weekLocked .tile {
+  color: var(--muted);
+}
+.launchFocus,
+.resultBar {
+  padding: 17px 22px;
+  border-radius: 14px;
+  margin: 0 0 24px;
+  gap: 14px;
+  border: 1px solid #57382d;
+  background: linear-gradient(110deg, #2b201d, #1c1a1e);
+}
+.launchFocus small,
+.resultBar p {
+  display: block;
+  font-size: 13px;
+  color: #c5c5d1;
+  margin-top: 6px;
+}
+.launchFocus a {
+  font-size: 14px;
+  color: #cdccd7;
+  padding: 8px;
+}
+.launchFocus .primary {
+  white-space: nowrap;
+}
+.resultBar {
+  border-color: #8c494c;
+  background: #311d23;
+}
+.resultBar.won {
+  background: #142725;
+  border-color: #325c50;
+}
+.focusing header,
+.focusing footer.shell,
+.focusing .lessonContent > .back,
+.focusing .alarm,
+.focusing .welcome,
+.focusing main > .notice {
+  display: none;
+}
+.focusing main.shell {
+  min-height: 100dvh;
+  padding: 0 0 36px;
+}
+.focusbar {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  z-index: 10;
+  padding: 13px 0;
+  background: var(--bg);
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+.focusbar b {
+  font: 700 26px var(--mono);
+  color: var(--orange);
+  letter-spacing: -1px;
+}
+.focusbar span,
+.focusbar .textBtn {
+  font-size: 14px;
+  color: #c8c9d1;
+}
+.focusbar progress {
+  flex: 1 0 100%;
+  height: 6px;
+}
+.focusbar .primary {
+  padding: 0 16px;
+  gap: 8px;
+  min-height: 40px;
+}
+.focusbar .textBtn {
+  padding: 9px;
+}
+.pauseScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #090a0ee8;
+  backdrop-filter: blur(9px);
+  padding: 20px;
+  overflow: auto;
+}
+.pauseScreen .panel {
+  width: min(430px, 100%);
+  margin: auto;
+}
+.pauseScreen section > svg {
+  color: var(--orange);
+  width: 34px;
+  height: 34px;
+  margin-bottom: 16px;
+}
+.pauseScreen p,
+.discipline details p {
+  font-size: 14px;
+  color: #bbbbc7;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+.pauseScreen section > div {
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.discipline h1,
+.weekly h1 {
+  font-size: clamp(28px, 3vw, 41px);
+}
+.discipline .body {
+  font-size: 14px;
+}
+.discipline .panel {
+  overflow-wrap: anywhere;
+}
+.discipline .spread {
+  flex-wrap: wrap;
+}
+.discipline .streak {
+  font-size: 14px;
+  font-weight: 600;
+}
+.discipline input,
+.discipline select {
+  border: 1px solid #393942;
+  background: #111216;
+  border-radius: 9px;
+  padding: 11px 15px;
+}
+.discipline input {
+  width: 100%;
+  margin: 9px 0 20px;
+}
+.modes {
+  margin: 18px 0 22px;
+}
+.modes button {
+  flex: 1;
+  padding: 15px 4px;
+  color: #dddde7;
+  border-radius: 10px;
+  border: 1px solid #34353c;
+  font-size: 15px;
+  font-weight: 600;
+}
+.modes button small {
+  display: block;
+  font-weight: 450;
+  margin-top: 4px;
+}
+.modes button[aria-pressed="true"] {
+  border-color: #985438;
+  color: #ff9461;
+  background: #36231c;
+}
+.planItem,
+.discipline details {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  font-size: 14px;
+}
+.planItem span {
+  flex: 1;
+  font-weight: 570;
+}
+.planItem small {
+  font-size: 12px;
+}
+.planItem > svg {
+  color: var(--orange);
+}
+.weekly {
+  max-width: 780px;
+  margin: auto;
+}
+.device video {
+  display: block;
+  background: #000;
+  width: 100%;
+  max-height: 55vh;
+}
+.device > div {
+  padding: 13px 21px;
+  border-bottom: 1px solid var(--line);
+  background: #141519;
+}
+.device label {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.device label:focus-within {
+  outline: 2px solid var(--orange);
+}
+.device input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+}
+.device small {
+  font-size: 12px;
+}
+@media (max-width: 1120px) {
+  .top .local {
+    display: none;
+  }
+  .top nav {
+    margin-left: 24px;
+    gap: 17px;
+  }
+}
+@media (max-width: 860px) {
+  .top {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 8px 0 0;
+    gap: 4px;
+  }
+  .top nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    justify-content: space-around;
+    height: 43px;
+    gap: 7px;
+  }
+  .top nav a {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .top nav svg.lucide {
+    display: block;
+    width: 16px;
+  }
+}
+@media (max-width: 700px) {
+  .routine,
+  .gateLine {
+    font-size: 12px;
+    padding: 12px;
+    gap: 8px;
+  }
+  .routine span,
+  .routine strong,
+  .gateLine strong {
+    gap: 5px;
+  }
+  .routine span,
+  .routine strong {
+    width: 47%;
+  }
+  .gateLine strong {
+    font-weight: 560;
+  }
+  .gateLine svg {
+    display: none;
+  }
+  .launchFocus {
+    align-items: stretch;
+    padding: 15px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .launchFocus > div:last-child {
+    justify-content: space-between;
+  }
+  .launchFocus a {
+    padding: 6px 0;
+  }
+  .launchFocus .primary {
+    min-height: 38px;
+  }
+  .launchFocus small {
+    font-size: 12px;
+  }
+  .device > div {
+    padding: 12px;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .modes {
+    gap: 6px;
+  }
+  .modes button {
+    font-size: 13px;
+  }
+  .focusbar {
+    gap: 6px;
+    padding-top: 6px;
+  }
+  .focusbar b {
+    font-size: 22px;
+  }
+  .focusbar > div {
+    gap: 4px;
+  }
+  .focusbar > div:first-child {
+    flex-wrap: wrap;
+  }
+  .focusbar span {
+    font-size: 11px;
+  }
+  .focusbar .primary {
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 13px;
+  }
+  .focusbar .primary svg {
+    display: none;
+  }
+  .focusbar .textBtn {
+    padding: 6px;
+  }
+  .discipline h2 {
+    font-size: 19px;
+  }
+  .pauseScreen .primary,
+  .pauseScreen .outlineBtn {
+    flex: 1;
+    font-size: 13px;
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+  .focusbar > div:first-child {
+    width: calc(100% - 158px);
+  }
+  .focusbar span {
+    width: 100%;
+  }
+  .resultBar {
+    padding: 15px;
+  }
+  .discipline label {
+    font-size: 14px;
+  }
+}
+@media (max-width: 465px) {
+  .top nav svg.lucide {
+    display: none;
+  }
+  .top nav {
+    gap: 2px;
+  }
+  .top nav a {
+    font-size: 12.5px;
+  }
+  .gateLine {
+    font-size: 11px;
+  }
+  .gateLine strong {
+    white-space: nowrap;
+  }
+}

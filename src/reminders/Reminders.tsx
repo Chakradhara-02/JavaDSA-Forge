@@ -27,6 +27,8 @@ import {
   Volume2,
   X,
 } from "lucide-react";
+import { useFocus } from "../focus/store";
+import { locked } from "../focus/logic";
 import { topics } from "../lib/course";
 import { useStore, status, empty } from "../lib/state";
 import {
@@ -80,22 +82,28 @@ function useTime() {
   return now;
 }
 export function Study() {
+  const j = useFocus((s) => s.journal);
+  const available = topics.filter((t) => !locked(t, j.gates));
   const records = useStore((s) => s.records);
-  const current = topics
+  const current = available
     .filter(
       (t) =>
-        !t.locked && status(t, records[t.id] ?? empty(t.id)) === "In progress",
+        !t.locked &&
+        status(t, records[t.id] ?? empty(t.id), j.rules.required) ===
+          "In progress",
     )
     .sort(
       (a, b) => (records[b.id]?.opened ?? 0) - (records[a.id]?.opened ?? 0),
     )[0];
   const next =
     current ??
-    topics.find(
-      (t) => !t.locked && status(t, records[t.id] ?? empty(t.id)) !== "Done",
+    available.find(
+      (t) =>
+        !t.locked &&
+        status(t, records[t.id] ?? empty(t.id), j.rules.required) !== "Done",
     ) ??
     topics[0];
-  return <Navigate replace to={"/topic/" + next.id} />;
+  return <Navigate replace to={"/topic/" + (j.active?.topic ?? next.id)} />;
 }
 function Prompt() {
   const navigate = useNavigate();
